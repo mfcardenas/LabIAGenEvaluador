@@ -1,0 +1,27 @@
+Estudiante: Javier Navarro Ruiz
+Asignatura: Historia Contemporánea (2.º Grado en Historia)
+Tarea 2: Compara dos interpretaciones historiográficas sobre el fin de la Guerra Fría: la tesis del triunfo occidental (Fukuyama) y la tesis de la implosión interna (Kotkin). ¿Cuál te parece más convincente? 800 palabras. Al menos 4 fuentes.
+
+---
+
+Fukuyama vs Kotkin: dos formas de explicar por qué se acabó la Guerra Fría
+
+Voy a ser honesto: en el primer trabajo me apoyé demasiado en la IA y el resultado fue un texto genérico que podría haber escrito cualquiera. Esta vez lo he intentado hacer de otra manera, leyendo primero y escribiendo después, aunque me ha costado bastante más.
+
+Fukuyama dijo en 1989 que la historia había terminado, que la democracia liberal había ganado para siempre. Cuando lo leí me pareció una afirmación absurda, pero después de leer el artículo original (no el libro, que es muy largo) entiendo mejor lo que quería decir. No era que no fueran a pasar más cosas, sino que ya no había un modelo alternativo creíble al capitalismo democrático. Era una idea filosófica, no una predicción.
+
+Kotkin dice que la URSS no cayó porque Occidente ganara sino porque el sistema soviético se pudría por dentro. La economía no funcionaba, la burocracia estaba corrupta, y Gorbachov intentó arreglarla pero acabó rompiéndola más. Esto me parece más convincente como explicación histórica porque se basa en lo que realmente pasó, no en una teoría filosófica.
+
+Lo que más me ha llamado la atención es que Gorbachov no quería acabar con la URSS. Quería modernizarla. Pero al dar libertad de prensa (glasnost) y al decir que no mandaría tanques a Europa del Este (abandonar la Doctrina Brezhnev), abrió la puerta a que todo se desmoronara.
+
+No he leído mucho de Kotkin directamente (el libro es de 400 páginas y me ha dado tiempo a poco más que el primer capítulo y las conclusiones) pero la idea central me parece sólida. El problema de Fukuyama es que la historia no le ha dado la razón: China es capitalista pero no democrática, Rusia volvió al autoritarismo, y las propias democracias occidentales tienen problemas serios.
+
+Creo que Kotkin tiene razón en que la URSS cayó desde dentro, pero Fukuyama acertó en algo: en 1989 parecía que la democracia había ganado, y esa percepción influyó en las decisiones políticas de los años 90 (ampliación de la OTAN, por ejemplo). Es decir, aunque Fukuyama estuviera equivocado, mucha gente actuó como si tuviera razón, y eso tuvo consecuencias reales.
+
+Fuentes:
+- Fukuyama, F. (1989). "The End of History?" The National Interest, 16, 3-18.
+- Kotkin, S. (2001). Armageddon Averted. Oxford University Press. (Capítulo 1 y conclusiones.)
+- Judt, T. (2005). Postguerra. Taurus. (Capítulos 19-21.)
+- Hobsbawm, E. (1994). Historia del siglo XX. Crítica. (Parte III.)
+
+Declaración de uso de IA: Esta vez no he usado IA para generar texto. Usé Gemini para buscar el artículo original de Fukuyama de 1989 (me costaba encontrarlo y Gemini me dio el título exacto y la revista). El texto lo he escrito yo, con mis limitaciones. Sé que no es brillante pero al menos es mío.

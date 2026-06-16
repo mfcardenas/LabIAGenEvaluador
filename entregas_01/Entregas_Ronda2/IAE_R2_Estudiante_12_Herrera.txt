@@ -1,0 +1,45 @@
+Estudiante: Marcos Herrera Delgado
+Asignatura: IA Generativa en Educación (Máster en Tecnología Educativa)
+Tarea 2: Implementa la actividad que diseñaste en la Tarea 1 (o una versión piloto) y escribe un informe de resultados. Si no pudiste implementarla, justifica los obstáculos y propón un rediseño. 800 palabras.
+
+---
+
+De catálogo de herramientas a actividad real: mi segundo intento
+
+En la Tarea 1 entregué un catálogo de herramientas en vez de diseñar una actividad, como me señaló el feedback del profesor. Esto fue un error claro de comprensión de la consigna. Esta vez sí diseño e implemento una actividad.
+
+Mi contexto: soy profesor de Tecnología en 3.º de ESO. 22 estudiantes. Tenemos un taller de programación con Scratch donde los alumnos hacen pequeños videojuegos.
+
+Actividad: "Diseña el juego, la IA programa las partes difíciles"
+
+Objetivo: Que el estudiante diseñe la mecánica de un juego en Scratch, use ChatGPT para resolver los bloques de programación que no sabe hacer, y sea capaz de explicar cada bloque del programa final.
+
+Lo que hicieron los estudiantes:
+1. Diseñaron en papel la mecánica del juego (15 min): personaje, objetivo, obstáculos, puntuación.
+2. Programaron lo que sabían hacer solos en Scratch (20 min).
+3. Para las partes que no sabían (detección de colisiones, sistema de puntuación, niveles), le preguntaron a ChatGPT con un prompt que yo les di: "Estoy programando un juego en Scratch donde [descripción]. Necesito que el personaje [acción]. Explícame los bloques que necesito y por qué funcionan, no me des solo la solución."
+4. Integraron la respuesta en su proyecto y la modificaron (20 min).
+5. Defensa oral de 3 minutos: cada estudiante explicó su juego y tuvo que responder a "¿qué hace este bloque?" señalando bloques aleatorios de su código.
+
+Resultado:
+- 18 de 22 estudiantes completaron un juego funcional (en sesiones anteriores sin IA, la tasa era de 10-12).
+- En la defensa oral, 14 supieron explicar todos los bloques. 4 no supieron explicar los bloques que habían copiado de ChatGPT sin entenderlos. Esos 4 recibieron una nota menor en el criterio de "comprensión".
+- La calidad de los juegos fue significativamente mayor: más mecánicas, más pulidos, con elementos que normalmente no aparecen en 3.º de ESO.
+
+Lo que aprendí:
+- La defensa oral es imprescindible. Sin ella, la mitad de la clase habría copiado bloques de ChatGPT sin entenderlos y habría sacado buena nota sin aprender.
+- El prompt importa mucho. Cuando les dejé usar sus propios prompts, varios escribieron "hazme el juego" y obtuvieron código que no entendían. El prompt dirigido ("explícame los bloques y por qué funcionan") forzaba a la IA a enseñar en vez de resolver.
+- Scratch tiene la ventaja de que los bloques son visuales y fáciles de señalar en la defensa oral. En un lenguaje de texto (Python, por ejemplo) sería más difícil verificar comprensión.
+
+Rúbrica que usé:
+- Diseño del juego en papel (20%): creatividad, coherencia de mecánicas
+- Programación funcional (30%): el juego funciona, sin errores
+- Defensa oral (30%): explica cada bloque, responde a preguntas
+- Declaración de uso de IA (20%): indica qué pidió a la IA, qué entendió, qué modificó
+
+Fuentes:
+- Feedback de la Tarea 1.
+- Resnick, M. (2017). Lifelong Kindergarten: Cultivating Creativity through Projects, Passion, Peers, and Play. MIT Press. (Fundador de Scratch; justifica el aprendizaje por proyectos en programación.)
+- Papert, S. (1980). Mindstorms: Children, Computers, and Powerful Ideas. Basic Books. (Referencia clásica sobre aprender programando.)
+
+Declaración de uso de IA: Usé ChatGPT para probar el prompt que luego di a los estudiantes. Probé 4 versiones hasta encontrar una que explicara los bloques en vez de solo darlos. También usé Gemini para buscar la referencia de Resnick.

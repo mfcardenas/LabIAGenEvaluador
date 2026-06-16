@@ -1,0 +1,42 @@
+Estudiante: Elena Fernández Morales
+Asignatura: IA Generativa en Educación (Máster en Tecnología Educativa)
+Tarea: Diseña una actividad de aula para tu asignatura que integre IA generativa de forma pedagógicamente justificada. Incluye: objetivo de aprendizaje, descripción de la actividad, rol del estudiante, rol de la IA, método de evaluación y riesgos. 800 palabras.
+
+---
+
+Actividad: "El historiador contra la máquina" — Verificación de fuentes con IA en Historia de España
+
+Contexto: Soy profesora de Historia de España en 2.º de Bachillerato. El curso que viene tengo 28 estudiantes preparando la EvAU. Uno de los problemas recurrentes es que los alumnos memorizan contenidos sin desarrollar pensamiento crítico sobre las fuentes.
+
+Objetivo de aprendizaje: Que el estudiante sea capaz de identificar errores factuales, anacronismos e interpretaciones sesgadas en un texto generado por IA sobre un período histórico concreto, usando sus conocimientos y fuentes primarias como contraste.
+
+Descripción de la actividad (3 sesiones de 50 min):
+
+Sesión 1 — Generación del material defectuoso
+El profesor genera con ChatGPT un texto de 600 palabras sobre la Segunda República Española (1931-1936) con instrucciones deliberadas de incluir 5 errores factuales, 2 anacronismos y 1 sesgo interpretativo. Ejemplo de prompt del profesor: "Escribe un texto sobre la Segunda República para estudiantes de 2.º de Bachillerato. Incluye deliberadamente: la fecha incorrecta de las elecciones de febrero de 1936, confusión entre el Estatuto de Cataluña de 1932 y el de 1979, y un tono que presente la reforma agraria como un fracaso absoluto sin matices."
+
+Los estudiantes reciben el texto SIN saber cuántos errores tiene. Su tarea: identificar todos los que puedan, clasificarlos (error factual / anacronismo / sesgo) y corregirlos citando la fuente que lo demuestra.
+
+Sesión 2 — Contraste y debate
+En parejas, comparan sus hallazgos. Cada pareja debe ponerse de acuerdo en un mínimo de 5 errores y presentarlos en una tabla: error, tipo, corrección, fuente.
+
+Sesión 3 — Plenario y reflexión
+Puesta en común. El profesor revela el prompt original (para que vean cómo se fabricó el texto). Discusión: ¿podrían haber detectado estos errores si no hubieran estudiado el tema? ¿Qué pasa cuando un estudiante usa IA sin tener conocimiento previo?
+
+Rol del estudiante: detective de errores, verificador de fuentes, pensador crítico. NO usa IA durante la actividad — la IA la usa solo el profesor para fabricar el material.
+
+Rol de la IA: generadora de material con errores controlados. Es una herramienta del profesor, no del estudiante.
+
+Método de evaluación:
+- Tabla de errores identificados (50%): se evalúa la precisión de la identificación, la clasificación correcta del tipo de error y la calidad de la fuente de contraste.
+- Reflexión individual de 200 palabras (30%): ¿qué te ha enseñado esta actividad sobre el uso de IA como fuente de información?
+- Participación en el debate (20%): rúbrica de observación (interviene con argumento, respeta turnos, rebate con evidencia).
+
+Riesgos identificados:
+1. Que los estudiantes asuman que la IA siempre produce errores y desarrollen un rechazo indiscriminado. Mitigación: en una sesión posterior, usar un texto de IA bien hecho y pedirles que lo evalúen — para que vean que a veces es correcto, y que eso lo hace más peligroso.
+2. Que algún estudiante use IA para detectar los errores en vez de usar sus conocimientos. Mitigación: la actividad se hace en clase, sin dispositivos, con los apuntes y el libro de texto como únicas fuentes.
+3. Que el profesor genere errores demasiado obvios o demasiado sutiles. Mitigación: pilotaje con un colega antes de la actividad.
+
+Justificación pedagógica: Esta actividad invierte el uso habitual de la IA (generar contenido) y la convierte en objeto de análisis crítico. Conecta con la taxonomía de Bloom en los niveles de análisis y evaluación, que son los que la EvAU demanda y los que más cuestan a los estudiantes de este nivel. Se basa en el principio de "desirable difficulties" (Bjork, 1994): detectar errores es más difícil que leer un texto correcto, pero produce un aprendizaje más duradero.
+
+Declaración de uso de IA: Usé ChatGPT para comprobar que el prompt que propongo genera el tipo de errores que busco. Probé dos versiones y ajusté las instrucciones. El diseño de la actividad, la evaluación y la justificación pedagógica son míos.

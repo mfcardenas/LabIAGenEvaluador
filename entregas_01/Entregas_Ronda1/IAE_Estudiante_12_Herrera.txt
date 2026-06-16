@@ -1,0 +1,55 @@
+Estudiante: Marcos Herrera Delgado
+Asignatura: IA Generativa en Educación (Máster en Tecnología Educativa)
+Tarea: Diseña una actividad de aula para tu asignatura que integre IA generativa de forma pedagógicamente justificada. Incluye: objetivo de aprendizaje, descripción de la actividad, rol del estudiante, rol de la IA, método de evaluación y riesgos. 800 palabras.
+
+---
+
+Herramientas de IA generativa para el aula: guía completa
+
+En este trabajo presento las principales herramientas de IA generativa que un docente puede utilizar en el aula, con sus características, ventajas y limitaciones.
+
+1. ChatGPT (OpenAI)
+ChatGPT es el modelo de lenguaje más conocido. Permite mantener conversaciones, generar textos, resolver problemas y programar. La versión gratuita usa GPT-4o mini y la de pago (20$/mes) da acceso a GPT-4o y GPT-5. Para educación es útil para generar preguntas de examen, explicar conceptos y dar feedback a trabajos. También permite crear Custom GPTs, que son versiones personalizadas con instrucciones específicas.
+
+2. Google Gemini
+Gemini es la alternativa de Google. Su ventaja principal es la integración con el ecosistema Google (Drive, Docs, Gmail). La función Gems permite crear asistentes personalizados. NotebookLM es especialmente útil para educación porque responde solo desde los documentos que le cargas, reduciendo las alucinaciones.
+
+3. Claude (Anthropic)
+Claude destaca por su contexto largo (puede procesar documentos extensos) y por su tono más cuidadoso. La función Projects permite crear espacios de trabajo con instrucciones y documentos. Es bueno para análisis de textos largos y para feedback de escritura.
+
+4. Microsoft Copilot
+Integrado en Office 365, permite usar IA directamente en Word, Excel y PowerPoint. Para docentes con licencia institucional de Microsoft, es la opción más cómoda porque no requiere cambiar de plataforma.
+
+5. Herramientas específicas para educación
+- MagicSchool: genera planes de clase, rúbricas, exámenes y feedback automático. Tiene plantillas específicas para docentes.
+- Brisk Teaching: extensión de Chrome que genera quizzes, resúmenes y traducciones directamente desde cualquier página web.
+- Diffit: genera materiales diferenciados por nivel a partir de un tema.
+- Curipod: crea presentaciones interactivas con preguntas generadas por IA.
+- SchoolAI: permite crear "spaces" donde los estudiantes interactúan con un asistente personalizado por el docente.
+
+6. Herramientas de generación de imagen y vídeo
+- DALL-E 3 (integrado en ChatGPT): genera imágenes a partir de texto.
+- Midjourney: mayor calidad artística pero requiere Discord.
+- Canva con IA: genera diseños y presentaciones.
+- Sora (OpenAI): genera vídeos a partir de texto, aunque todavía en acceso limitado.
+
+7. Herramientas locales (privacidad total)
+- Ollama: permite ejecutar modelos en tu propio ordenador sin enviar datos a la nube.
+- LM Studio: interfaz gráfica para modelos locales.
+- Open WebUI: interfaz web para Ollama, similar a ChatGPT.
+
+Comparativa de precios:
+- ChatGPT Plus: 20$/mes
+- Claude Pro: 20$/mes
+- Gemini Advanced: 21,99€/mes
+- MagicSchool: gratuito (básico) / 9,99$/mes (premium)
+- Ollama: gratuito
+
+En conclusión, el ecosistema de herramientas de IA generativa para educación es amplio y está en constante evolución. El docente debe elegir la herramienta más adecuada en función de sus necesidades, su presupuesto y las políticas de privacidad de su institución.
+
+Fuentes:
+- Páginas web oficiales de cada herramienta (consultadas en mayo 2026).
+- Canal de YouTube "AI for Teachers" (varios vídeos).
+- Grupo de Facebook "Docentes e IA" (discusiones y recomendaciones de colegas).
+
+Declaración de uso de IA: Usé ChatGPT para verificar los precios actuales de las herramientas y para comprobar que las descripciones eran correctas.

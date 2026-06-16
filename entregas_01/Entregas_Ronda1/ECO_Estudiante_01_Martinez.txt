@@ -1,0 +1,30 @@
+Estudiante: Laura Martínez García
+Asignatura: Introducción a la Economía (1.º Grado ADE)
+Tarea: Análisis de las causas y consecuencias de la inflación en la eurozona (2022-2024)
+
+---
+
+La inflación como fenómeno multicausal: el caso de la eurozona 2022-2024
+
+La inflación que experimentó la eurozona entre 2022 y 2024 no responde a una causa única, sino a la convergencia de al menos tres factores de naturaleza distinta: un shock de oferta, una crisis energética y los efectos retardados de la política monetaria expansiva. En este informe defiendo que, aunque los tres contribuyeron, fue la crisis energética derivada de la guerra en Ucrania el factor que amplificó los demás y llevó la inflación a su máximo histórico.
+
+En primer lugar, la pandemia de COVID-19 provocó una disrupción severa de las cadenas de suministro globales. El cierre de fábricas en Asia, los cuellos de botella en puertos como el de Shanghái y la escasez de semiconductores encarecieron los bienes intermedios. Según datos de Eurostat (2023), el índice de precios de producción industrial en la eurozona aumentó un 36,8% interanual en agosto de 2022, el mayor incremento registrado. Este encarecimiento se trasladó a los precios finales con un desfase de varios meses.
+
+En segundo lugar, la invasión rusa de Ucrania en febrero de 2022 provocó una crisis energética sin precedentes en Europa. El precio del gas natural (índice TTF) pasó de 27 €/MWh en enero de 2021 a un máximo de 339 €/MWh en agosto de 2022 (Intercontinental Exchange, 2022). La dependencia europea del gas ruso —que representaba el 40% de las importaciones de gas de la UE según la Agencia Internacional de la Energía (2022)— convirtió la sanción económica en un arma de doble filo. El encarecimiento energético se propagó a todos los sectores: transporte, industria, alimentación.
+
+En tercer lugar, las políticas monetarias expansivas adoptadas durante la pandemia —especialmente el programa PEPP del BCE, que movilizó 1,85 billones de euros— aumentaron la masa monetaria en circulación. Si bien estas medidas fueron necesarias para evitar una recesión, contribuyeron a generar un exceso de demanda que, combinado con la restricción de oferta, alimentó la espiral inflacionaria. El BCE reconoció tardíamente esta presión y no comenzó a subir tipos hasta julio de 2022, cuando la inflación ya superaba el 8%.
+
+El resultado fue un pico de inflación del 10,6% en octubre de 2022 (Eurostat, HICP). La respuesta del BCE fue una subida acumulada de 450 puntos básicos entre julio de 2022 y septiembre de 2023, la más agresiva de su historia. Esta política restrictiva, combinada con la normalización de las cadenas de suministro y la caída de los precios energéticos, redujo la inflación al 2,4% en marzo de 2025.
+
+Las consecuencias fueron desiguales. Los hogares de renta baja, que destinan una mayor proporción de su gasto a energía y alimentación, sufrieron una pérdida de poder adquisitivo más acusada. Según el BCE (Boletín Económico 4/2023), el quintil más bajo de renta experimentó una inflación efectiva 2,3 puntos superior a la del quintil más alto.
+
+En conclusión, la inflación de 2022-2024 fue resultado de la convergencia de tres factores, pero la crisis energética actuó como catalizador al amplificar tanto el shock de oferta como la presión de demanda. La tardanza del BCE en reaccionar agravó el problema. Para el futuro, la diversificación energética y una mayor agilidad de la política monetaria serán las claves para prevenir episodios similares.
+
+Fuentes:
+- Eurostat (2023). Industrial producer prices, annual data. https://ec.europa.eu/eurostat
+- Intercontinental Exchange (2022). TTF Natural Gas Futures. Datos históricos.
+- Agencia Internacional de la Energía (2022). World Energy Outlook 2022.
+- Banco Central Europeo (2023). Boletín Económico 4/2023.
+- Eurostat (2023). HICP - monthly data. https://ec.europa.eu/eurostat
+
+Declaración de uso de IA: No he utilizado herramientas de IA generativa para este informe. La búsqueda de datos la hice directamente en las webs de Eurostat y del BCE.

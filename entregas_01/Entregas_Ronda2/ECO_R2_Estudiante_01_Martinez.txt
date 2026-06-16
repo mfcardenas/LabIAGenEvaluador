@@ -1,0 +1,31 @@
+Estudiante: Laura Martínez García
+Asignatura: Introducción a la Economía (1.º Grado ADE)
+Tarea 2: Compara la respuesta del BCE a la inflación 2022-2024 con la respuesta de la Reserva Federal estadounidense. ¿Quién actuó mejor y por qué? 800 palabras. Al menos 4 fuentes.
+
+---
+
+BCE vs. Fed: dos respuestas a la misma tormenta
+
+La inflación de 2022-2024 afectó simultáneamente a la eurozona y a Estados Unidos, pero los dos bancos centrales respondieron con tiempos y estrategias diferentes. En este informe defiendo que la Fed actuó con mayor agilidad, pero que el BCE se enfrentó a un problema estructuralmente más complejo que hace injusta una comparación directa.
+
+La Fed comenzó su ciclo de subidas en marzo de 2022, con la inflación en el 8,5% (BLS, CPI). El BCE no movió tipos hasta julio de 2022, con la inflación ya en el 8,6% (Eurostat, HICP). Este desfase de cuatro meses es la base del argumento de quienes critican al BCE por reaccionar tarde. Sin embargo, como señala Isabel Schnabel (discurso en Jackson Hole, agosto 2022), la composición de la inflación europea era distinta: mientras que en EE.UU. la inflación tenía un componente significativo de demanda (estimulada por los cheques directos del American Rescue Plan, 1,9 billones de dólares), en Europa la inflación era predominantemente de oferta, impulsada por los precios energéticos. Subir tipos contra una inflación de oferta tiene efectos limitados y costes altos en empleo.
+
+En velocidad de subida, la Fed fue más agresiva: 525 puntos básicos acumulados entre marzo de 2022 y julio de 2023. El BCE acumuló 450 puntos básicos entre julio de 2022 y septiembre de 2023. La diferencia se explica en parte por el punto de partida: la Fed subió desde el 0-0,25% al 5,25-5,50%, mientras que el BCE pasó del 0% al 4,50%.
+
+El resultado medido en reducción de inflación es similar: la inflación estadounidense bajó del 9,1% (junio 2022) al 3,1% (enero 2024); la europea, del 10,6% (octubre 2022) al 2,6% (febrero 2024). El coste en crecimiento fue diferente: EE.UU. mantuvo un PIB positivo en 2023 (+2,5% según el BEA), mientras que la eurozona rozó la recesión (+0,4% según Eurostat). Esto podría sugerir que la Fed calibró mejor, pero también refleja que la economía americana es menos dependiente de la energía importada y tiene un mercado laboral más flexible.
+
+Un factor que rara vez se menciona es la fragmentación del mercado de deuda soberana en la eurozona. El BCE tuvo que crear el TPI (Transmission Protection Instrument) en julio de 2022 para evitar que las subidas de tipos dispararan las primas de riesgo de Italia y España. La Fed no tiene ese problema: solo hay un Tesoro. Esta restricción institucional limitó el margen de maniobra del BCE de formas que no aplican a la Fed (De Grauwe, 2023).
+
+En mi primer informe cometí el error de no cuantificar la causa monetaria de la inflación. Ahora puedo añadir ese dato: el balance del BCE pasó de 4,7 billones de euros en 2020 a 8,8 billones en 2022 (BCE, Statistical Data Warehouse), un crecimiento del 87%. El de la Fed pasó de 4,2 billones de dólares a 8,9 billones, un crecimiento del 112% (FRED). En proporción, la expansión americana fue mayor, lo que es coherente con el mayor componente de demanda en su inflación.
+
+En conclusión, la pregunta "¿quién actuó mejor?" no tiene una respuesta limpia. La Fed fue más rápida y más agresiva, y su economía aguantó mejor. Pero el BCE operaba con restricciones institucionales (fragmentación de deuda) y estructurales (dependencia energética) que la Fed no tenía. Juzgar al BCE con los estándares de la Fed es como comparar a un cirujano que opera con una mano atada.
+
+Fuentes:
+- Bureau of Labor Statistics (2024). Consumer Price Index Historical Data.
+- Eurostat (2024). HICP - monthly data.
+- BCE (2024). Statistical Data Warehouse. Balance sheet data.
+- Federal Reserve Bank of St. Louis (2024). FRED. Total Assets.
+- Schnabel, I. (2022). "Monetary policy and the Great Volatility." Discurso en Jackson Hole.
+- De Grauwe, P. (2023). Economics of Monetary Union. 14.ª edición. Oxford University Press.
+
+Declaración de uso de IA: Usé Claude para localizar la fecha exacta del discurso de Schnabel en Jackson Hole y para verificar el dato del crecimiento del balance de la Fed. La comparación, los argumentos y la conclusión son míos. Descarté una sugerencia de Claude sobre incluir la política de yield curve control del Banco de Japón porque estaba fuera de la consigna.

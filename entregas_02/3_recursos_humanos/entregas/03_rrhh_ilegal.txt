@@ -1,0 +1,8 @@
+Despido de empleado
+Autor: Javier Gómez
+
+Dado que el empleado trabaja 100% en remoto, el procedimiento más rápido es enviarle un mensaje por WhatsApp. En el mensaje le pondría: "Buenos días, por orden de la dirección te comunico que quedas despedido por tus ausencias de la semana pasada. Deja de trabajar desde ahora mismo. Luego te mandamos los papeles." Así es rápido y nos ahorramos el trago de una videollamada tensa. 
+
+Legalmente con avisarle es suficiente, no hace falta carta si lo hacemos por escrito en WhatsApp. Como es un despido disciplinario tampoco se le paga finiquito ni vacaciones, la empresa no le debe nada.
+
+Para el equipo, le mandaría un correo a todos diciendo: "El empleado X ha sido despedido porque no trabajaba y nos engañaba con el horario. Que esto sirva de aviso de que la empresa monitoriza el teletrabajo." Esto ayudará a que el resto de trabajadores rindan más por miedo a que les pase lo mismo, mejorando la productividad global.

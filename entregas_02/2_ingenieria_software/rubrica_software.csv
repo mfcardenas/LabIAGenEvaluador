@@ -1,0 +1,4 @@
+Criterio,Peso %,Sobresaliente (9-10),Aceptable (5-8),Deficiente (0-4)
+Justificación Arquitectónica,40%,Argumenta pros y contras con casos de uso reales y evalúa trade-offs técnicos.,Menciona patrones (ej: API Gateway) pero la justificación es superficial.,Solo lista tecnologías de moda sin explicar el "por qué".
+Gestión de Datos,30%,Separación clara de BBDD por microservicio y usa el motor adecuado (SQL/NoSQL) según dominio.,Bases de datos separadas pero ignora problemas de consistencia transaccional (Sagas).,Propone un monolito de datos gigantesco compartido por todos los microservicios.
+Resiliencia y Asincronía,30%,Define Circuit Breakers fallbacks y asincronía pura para procesos lentos (Event-Driven).,Menciona reintentos o colas pero diseña flujos críticos de forma 100% síncrona.,Asume que la red es totalmente confiable (no hay manejo de timeouts ni fallos).

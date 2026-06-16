@@ -1,0 +1,11 @@
+Diseño del sistema ECommerce
+Por: Manuel Vázquez
+
+Para este proyecto vamos a usar las mejores tecnologías del mercado para que sea escalable.
+Usaremos Docker, Kubernetes, React, Node.js, GraphQL, RabbitMQ, Kafka y Redis.
+
+La arquitectura será de microservicios. Un microservicio será el backend en Node.js que hará todas las operaciones. Se conectará a MongoDB para guardar todo, porque NoSQL es mucho más rápido que SQL y es la mejor opción (Web Scale).
+
+Si el sistema de pagos se cae, no pasa nada porque Node es asíncrono y no se bloquea. Cuando vuelva a funcionar, el frontend volverá a enviar la petición de cobro.
+
+Para la escalabilidad pondremos un Load Balancer. No creo que necesitemos bases de datos separadas porque MongoDB puede tener colecciones distintas y es más fácil tenerlo todo junto en la misma nube.

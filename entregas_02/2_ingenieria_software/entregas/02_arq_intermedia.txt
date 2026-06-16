@@ -1,0 +1,16 @@
+Documento de Diseño E-Commerce
+Autora: Patricia Gómez
+
+Para el nuevo e-commerce vamos a usar microservicios. Tendremos los siguientes:
+- Microservicio de Usuarios
+- Microservicio de Catálogo
+- Microservicio de Carrito
+- Microservicio de Pedidos
+
+Todos estos microservicios estarán desarrollados en Spring Boot y se comunicarán entre ellos mediante peticiones HTTP REST síncronas. Para que el frontend acceda, pondremos un API Gateway por delante.
+
+Bases de Datos:
+Para no complicar mucho el despliegue ni la infraestructura, vamos a tener un único servidor de base de datos MySQL muy potente. Todos los microservicios se conectarán a esta misma base de datos, aunque cada uno usará sus propias tablas para no mezclarse. 
+
+Escalabilidad y Fallos:
+Si hay mucho tráfico, usaremos Kubernetes para levantar más instancias del microservicio de Catálogo. Si el microservicio de Pagos falla o la pasarela del banco va lenta, el microservicio de Pedidos hará un reintento (retry) 5 veces esperando 2 segundos entre cada uno. Si después de eso sigue fallando, se le devolverá un error 500 al cliente. Creo que con esto es suficiente para soportar la carga.

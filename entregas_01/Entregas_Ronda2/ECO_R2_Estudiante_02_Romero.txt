@@ -1,0 +1,27 @@
+Estudiante: Pablo Romero López
+Asignatura: Introducción a la Economía (1.º Grado ADE)
+Tarea 2: Compara la respuesta del BCE a la inflación 2022-2024 con la respuesta de la Reserva Federal. ¿Quién actuó mejor y por qué? 800 palabras. Al menos 4 fuentes.
+
+---
+
+Comparación entre las respuestas del BCE y la Reserva Federal ante la crisis inflacionaria
+
+Tanto el Banco Central Europeo como la Reserva Federal de los Estados Unidos se enfrentaron al mayor desafío inflacionario en cuatro décadas. Sin embargo, sus respuestas difirieron en velocidad, intensidad y resultado. Este informe analiza ambas estrategias y concluye que la Fed fue más efectiva debido a su mayor margen de maniobra institucional.
+
+La Reserva Federal inició su ciclo de endurecimiento monetario en marzo de 2022, elevando los tipos de interés del rango 0-0,25% al 5,25-5,50% en julio de 2023, con un total de 11 subidas consecutivas. Esta respuesta fue calificada como la más agresiva desde la era Volcker en los años 80 (Blinder, 2023).
+
+El BCE, por su parte, comenzó su ciclo cuatro meses después, en julio de 2022, y acumuló un aumento de 450 puntos básicos hasta septiembre de 2023, llevando el tipo de refinanciación al 4,50%. La presidenta Lagarde justificó el retraso argumentando que la inflación europea tenía un origen predominantemente energético y que subir tipos no resolvería un problema de oferta (BCE, Conferencia de prensa, julio 2022).
+
+Los resultados muestran que ambas estrategias lograron reducir la inflación. En Estados Unidos, la inflación cayó del pico del 9,1% en junio de 2022 al 3,4% en diciembre de 2023. En la eurozona, descendió del 10,6% en octubre de 2022 al 2,9% en diciembre de 2023. Sin embargo, el coste económico fue asimétrico: el PIB estadounidense creció un 2,5% en 2023, mientras que la eurozona registró un crecimiento de apenas el 0,4%, rozando la recesión técnica (FMI, WEO, abril 2024).
+
+Tres factores explican la diferente efectividad. Primero, la estructura energética: la dependencia europea del gas ruso amplificó el shock de oferta de manera que la política monetaria no podía resolver. Segundo, la fragmentación del mercado de deuda soberana europeo obligó al BCE a crear instrumentos como el TPI para evitar crisis de deuda soberana en los países del sur. Tercero, la mayor flexibilidad del mercado laboral estadounidense permitió un ajuste más rápido sin destrucción excesiva de empleo.
+
+En conclusión, aunque la Fed actuó con mayor celeridad, la comparación directa no es del todo justa porque el BCE enfrentó un entorno institucional y estructural más restrictivo. La efectividad de un banco central no puede evaluarse sin considerar las condiciones sobre las que opera.
+
+Fuentes:
+- Blinder, A. (2023). A Monetary and Fiscal History of the United States. Princeton University Press.
+- FMI (2024). World Economic Outlook, abril 2024.
+- BCE (2022). Conferencia de prensa posterior a la decisión de política monetaria, julio 2022.
+- Federal Reserve (2023). Summary of Economic Projections, diciembre 2023.
+
+Declaración de uso de IA: Usé Gemini para generar un primer esquema de la comparación. Después lo reescribí casi entero porque el esquema era demasiado superficial. Mantuve la estructura de tres factores que sugirió pero el contenido es mío. No encontré el libro de Blinder en Google Scholar pero sí en la web de Princeton UP.

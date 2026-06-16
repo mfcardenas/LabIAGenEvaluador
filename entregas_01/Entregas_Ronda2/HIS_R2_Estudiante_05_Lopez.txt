@@ -1,0 +1,30 @@
+Estudiante: María López Sánchez
+Asignatura: Historia Contemporánea (2.º Grado en Historia)
+Tarea 2: Compara dos interpretaciones historiográficas sobre el fin de la Guerra Fría: la tesis del triunfo occidental (Fukuyama) y la tesis de la implosión interna (Kotkin). ¿Cuál te parece más convincente? 800 palabras. Al menos 4 fuentes.
+
+---
+
+¿Fin de la historia o colapso interior? Dos lecturas del fin de la Guerra Fría
+
+La tesis de Fukuyama (1989, 1992) sostenía que el fin de la Guerra Fría representaba la victoria definitiva de la democracia liberal y la economía de mercado como forma final de gobierno humano. La tesis de Kotkin (2001, 2014), en cambio, argumenta que el sistema soviético colapsó por sus contradicciones internas — una economía planificada incapaz de competir tecnológicamente, una burocracia anquilosada, y la pérdida de legitimidad ideológica — más que por presión externa.
+
+Defiendo que la tesis de Kotkin es más convincente historiográficamente, aunque la de Fukuyama capturó mejor el espíritu de 1989.
+
+Fukuyama escribía como filósofo político, no como historiador. Su argumento era hegeliano: la historia como progresión dialéctica había alcanzado su síntesis final. Esto tenía un poder retórico enorme en 1989, pero como marco explicativo es débil porque no explica por qué colapsó la URSS en 1991 y no, por ejemplo, en 1968 o en 1975. Si la democracia liberal era inevitable, ¿por qué tardó tanto? Además, los hechos posteriores — el ascenso del capitalismo autoritario en China, el retroceso democrático en Rusia y Hungría, y la crisis de las democracias liberales occidentales — han debilitado la tesis de Fukuyama hasta el punto de que él mismo la ha matizado significativamente (Fukuyama, 2022).
+
+Kotkin, en cambio, ofrece una explicación causal basada en evidencia archivística. En "Armageddon Averted" (2001) y "Uncivil Society" (2009), muestra que la URSS no cayó porque el capitalismo la derrotara, sino porque su propia elite decidió desmontar el sistema cuando se convenció de que era irreformable. Gorbachov no quería acabar con la URSS; quería salvarla. Pero las reformas que introdujo — glasnost, perestroika, la renuncia a la Doctrina Brezhnev — desataron fuerzas que no pudo controlar. Como señala Sarotte (2021), Gorbachov actuó como el "aprendiz de brujo" de su propio sistema.
+
+La evidencia apoya a Kotkin en varios puntos clave. Primero, la crisis económica soviética era anterior a la presión de Reagan: el estancamiento del PIB per cápita comenzó a mediados de los 70, no en los 80 (Maddison, 2003). Segundo, la carrera armamentística de los 80 no fue la causa principal del colapso: el gasto militar soviético, aunque alto, se mantuvo relativamente estable como porcentaje del PIB (Noren, 1995). Tercero, los países del Pacto de Varsovia que colapsaron primero (Polonia, Hungría) no eran los más presionados militarmente por Occidente, sino los más reformistas internamente.
+
+Sin embargo, Fukuyama tiene un mérito que Kotkin no le reconoce: la atracción del modelo occidental fue un factor real. La televisión de la RFA, que se captaba en la RDA, y la percepción de prosperidad occidental influyeron en las expectativas de la población. La implosión interna y la atracción externa no son mutuamente excluyentes; la cuestión es cuál fue el factor primario.
+
+Mi conclusión es que Kotkin explica mejor el cómo (mecanismo causal interno) y Fukuyama describe mejor el por qué importaba (la percepción del modelo vencedor). Para un historiador, el cómo es más importante que la narrativa. Pero ignorar el poder simbólico de la tesis de Fukuyama sería ignorar su impacto en las políticas de los años 90, desde la ampliación de la OTAN hasta la imposición del Consenso de Washington.
+
+Fuentes:
+- Fukuyama, F. (1992). The End of History and the Last Man. Free Press.
+- Fukuyama, F. (2022). Liberalism and Its Discontents. Farrar, Straus and Giroux.
+- Kotkin, S. (2001). Armageddon Averted: The Soviet Collapse, 1970-2000. Oxford University Press.
+- Sarotte, M. E. (2021). Not One Inch: America, Russia, and the Making of Post-Cold War Stalemate. Yale University Press.
+- Maddison, A. (2003). The World Economy: Historical Statistics. OECD.
+
+Declaración de uso de IA: No usé IA generativa. Trabajé con los libros de Kotkin y Sarotte (disponibles en la biblioteca) y con el libro original de Fukuyama. Usé la base de datos de Maddison (maddison project database) para el dato de PIB per cápita soviético.

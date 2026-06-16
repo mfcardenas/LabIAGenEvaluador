@@ -1,0 +1,29 @@
+Estudiante: Andrea Silva Montero
+Asignatura: Introducción a la Economía (1.º Grado ADE)
+Tarea 2: Compara la respuesta del BCE a la inflación 2022-2024 con la respuesta de la Reserva Federal. ¿Quién actuó mejor y por qué? 800 palabras. Al menos 4 fuentes.
+
+---
+
+El BCE y la Fed contra la inflación: ¿quién lo hizo mejor?
+
+En el informe anterior me dijeron que necesitaba más datos concretos y menos opiniones sin respaldo. Voy a intentar mejorar en eso, aunque esta tarea me parece más difícil que la anterior porque comparar dos bancos centrales requiere entender bien cómo funciona cada uno.
+
+La Fed empezó a subir tipos en marzo de 2022, cuando la inflación en EE.UU. estaba en el 8,5%. El BCE empezó en julio de 2022, cuando la inflación ya estaba en el 8,6% en la eurozona. Esto de entrada parece que el BCE fue más lento, y creo que es verdad: fueron 4 meses de diferencia y en economía 4 meses es mucho tiempo.
+
+He buscado los datos en Eurostat y en la web de la Fed (me costó un poco porque la web de la Fed es bastante complicada de navegar). La Fed subió tipos 11 veces seguidas, desde casi 0% hasta el 5,25-5,50%. El BCE subió 10 veces desde 0% hasta 4,50%. Es decir, la Fed subió más y empezó antes.
+
+¿Por qué el BCE tardó más? He leído en los apuntes de Política Económica que el BCE tiene un problema que la Fed no tiene: la eurozona tiene 20 países con economías muy diferentes. Si subes mucho los tipos, Alemania lo aguanta pero Italia y España pueden tener problemas con su deuda pública porque pagan más intereses. La Fed solo tiene que preocuparse de un país. Esto me parece un argumento fuerte para no juzgar al BCE tan duramente.
+
+También he encontrado que la inflación en Europa tenía más que ver con la energía (el gas ruso) que la de EE.UU., que tenía más que ver con que el gobierno había dado mucho dinero durante la pandemia. Según un informe del BCE que encontré (Boletín Económico 8/2022), la energía explicaba más del 40% de la inflación de la eurozona, mientras que en EE.UU. era menos del 25%.
+
+No me queda claro quién "actuó mejor" porque depende de qué midas. Si mides velocidad, la Fed. Si mides el coste económico, EE.UU. creció más en 2023 pero también partía de una economía más fuerte. En mi opinión (y sé que debería tener más datos para decir esto), creo que la Fed tuvo más suerte con las circunstancias que el BCE.
+
+Lo que sí he aprendido es que "subir tipos" no es la respuesta mágica a la inflación. Si la inflación viene de que el gas se encarece, subir tipos no abarata el gas, solo frena la demanda, que es otra cosa. En clase nos explicaron la diferencia entre inflación de demanda e inflación de costes y creo que aquí se ve muy clara.
+
+Fuentes:
+- Eurostat (2024). HICP monthly data. Consultado en ec.europa.eu/eurostat.
+- Federal Reserve Economic Data (FRED). Federal Funds Rate history.
+- BCE (2022). Boletín Económico 8/2022. Contribución de la energía a la inflación.
+- Apuntes de Política Económica, tema 3: Política monetaria.
+
+Declaración de uso de IA: Esta vez tampoco usé IA. Pero me di cuenta de que la tarea anterior debería haber tenido mejores fuentes, así que he hecho un esfuerzo por buscar datos directamente en Eurostat y la Fed.

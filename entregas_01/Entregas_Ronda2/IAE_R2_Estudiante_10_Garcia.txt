@@ -1,0 +1,32 @@
+Estudiante: Daniel García Muñoz
+Asignatura: IA Generativa en Educación (Máster en Tecnología Educativa)
+Tarea 2: Implementa la actividad que diseñaste en la Tarea 1 (o una versión piloto) y escribe un informe de resultados. Si no pudiste implementarla, justifica los obstáculos y propón un rediseño. 800 palabras.
+
+---
+
+Informe: Rediseño de mi propuesta tras el feedback recibido
+
+No pude implementar la actividad de la Tarea 1 porque, como me señaló el profesor en el feedback, mi propuesta era demasiado genérica para ser implementable. No especificaba una asignatura concreta, no tenía una rúbrica operativa, y las fases de "exploración-experimentación-reflexión-aplicación" eran tan amplias que podrían describir cualquier actividad.
+
+He decidido rediseñar la actividad desde cero, esta vez para mi contexto real: doy clases de Matemáticas en 4.º de ESO, 25 estudiantes.
+
+Actividad rediseñada: "Corrige al robot"
+
+Objetivo: Que el estudiante identifique errores en resoluciones de problemas de ecuaciones de segundo grado generadas por IA, aplicando los procedimientos aprendidos en clase.
+
+Descripción: El profesor genera con ChatGPT 5 resoluciones de ecuaciones de segundo grado. Tres están bien resueltas y dos contienen errores (un error de signo al aplicar la fórmula general, y un error al simplificar una raíz cuadrada). Los estudiantes, sin saber cuántas son correctas, deben resolver cada ecuación por su cuenta y comparar con la resolución de la IA.
+
+Evaluación: Rúbrica de 3 criterios — resolución propia correcta (40%), identificación precisa del error de la IA (40%), explicación clara de por qué es un error (20%).
+
+Obstáculos que encontré al intentar implementarla esta semana:
+1. ChatGPT no comete errores consistentemente en ecuaciones de segundo grado. Tuve que pedirle explícitamente que los cometiera, y aun así a veces se autocorrigía. Solución: generé las resoluciones con errores yo mismo y solo usé la IA para formatearlas de forma visualmente creíble.
+2. Los estudiantes más avanzados terminaron en 10 minutos y se aburrieron. Necesito una extensión para ellos (ecuaciones con parámetros, por ejemplo).
+3. Un estudiante preguntó "¿y si la IA tiene razón y yo estoy mal?" — esto abrió una conversación muy valiosa sobre la autoridad del conocimiento.
+
+Lo que aprendí: diseñar una actividad con IA para educación no es "meter ChatGPT en la clase". Es diseñar una actividad pedagógica donde la IA cumple un rol específico y controlado. La diferencia entre mi Tarea 1 (genérica e implementable) y este rediseño es que ahora tengo 25 estudiantes reales, un tema concreto y una rúbrica que puedo usar mañana.
+
+Fuentes:
+- Feedback de la Tarea 1 (comentarios del profesor).
+- Polya, G. (1945). How to Solve It. Princeton University Press (referencia clásica sobre resolución de problemas que justifica el valor pedagógico de detectar errores).
+
+Declaración de uso de IA: Usé ChatGPT para intentar generar resoluciones con errores. No funcionó bien (se autocorrige), así que acabé creando los errores yo manualmente y usando la IA solo para el formato. Lo detallo en el informe porque es un aprendizaje relevante.

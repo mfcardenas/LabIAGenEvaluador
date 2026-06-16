@@ -1,0 +1,44 @@
+Estudiante: Sara Reyes Ortega
+Asignatura: IA Generativa en Educación (Máster en Tecnología Educativa)
+Tarea 2: Implementa la actividad que diseñaste en la Tarea 1 (o una versión piloto) y escribe un informe de resultados. Si no pudiste implementarla, justifica los obstáculos y propón un rediseño. 800 palabras.
+
+---
+
+Implementación de la práctica de conversación con IA para clase de inglés
+
+He implementado una versión piloto con 6 alumnos voluntarios de mi grupo de B2 de la academia. La actividad fue: mantener una conversación de 10 minutos con ChatGPT (función de voz) sobre un escenario dado, grabar el audio, y traer el historial a clase.
+
+El escenario fue: "You arrive at a restaurant for a reservation but the restaurant says they don't have your booking. Resolve the situation." Lo elegí porque requiere vocabulario funcional (complaints, requests, negotiation) y porque hay presión social simulada.
+
+Resultados:
+De los 6 alumnos, solo 4 pudieron usar la función de voz (2 tenían plan gratuito, confirmando el riesgo que identifiqué en la Tarea 1). Los 2 restantes usaron la versión escrita, lo que cambió completamente la naturaleza del ejercicio.
+
+De los 4 que usaron voz:
+- 2 mantuvieron la conversación completa en inglés. Uno de ellos dijo que fue la primera vez que habló 10 minutos seguidos en inglés sin cambiar al español.
+- 1 cambió al español 3 veces cuando no encontraba la palabra.
+- 1 abandonó a los 4 minutos porque "se sentía ridículo hablando con un robot".
+
+Evaluación (lo que no tenía resuelto en la Tarea 1):
+Finalmente diseñé una rúbrica sencilla de 4 criterios:
+1. Tiempo sostenido en inglés (% del tiempo total sin cambiar a español)
+2. Uso de estructuras del tema de la semana (al menos 3)
+3. Capacidad de resolver la situación (llega a una solución o se bloquea)
+4. Auto-corrección (cuando el modelo corrige un error, ¿lo incorpora?)
+
+Evalué comparando una grabación al inicio del trimestre (sin IA) con esta conversación. En 3 de los 4 casos hubo mejora en fluidez y en variedad de vocabulario. El cuarto caso (el que abandonó) no es evaluable.
+
+Lo que cambiaría:
+- El problema del plan gratuito es real y grave. Para la próxima voy a probar alternativas gratuitas con voz, o pedir a la academia que contrate una licencia educativa.
+- 10 minutos es mucho para un B1. Reduciría a 5 minutos para niveles más bajos.
+- El que abandonó necesitaba una sesión previa de familiarización con la herramienta. No puedes asumir que todos se sienten cómodos hablando con una máquina.
+
+Lo que me sorprendió:
+- ChatGPT corrigió errores de gramática de forma natural ("Did you mean 'I had a reservation' instead of 'I have a reservation'?"), lo que funcionó como feedback inmediato.
+- Pero también aceptó frases gramaticalmente incorrectas sin corregirlas, lo que refuerza que no puede sustituir al profesor.
+
+Fuentes:
+- Feedback de la Tarea 1 (me pedían resolver la evaluación y el problema de acceso).
+- Krashen, S. (1982). Principles and Practice in Second Language Acquisition (sobre la importancia del input comprensible y la baja ansiedad afectiva — la IA reduce la ansiedad).
+- Grabaciones y historial de chat de los 6 alumnos (anonimizadas).
+
+Declaración de uso de IA: Usé ChatGPT como herramienta de la actividad (no para escribir este informe). Probé yo misma el escenario antes de dárselo a los alumnos para calibrar la dificultad.

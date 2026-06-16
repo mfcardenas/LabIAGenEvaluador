@@ -1,0 +1,14 @@
+Documento de Arquitectura: Plataforma de E-Commerce Escalable
+Autor: David Martín
+
+1. Arquitectura General
+He decidido migrar el monolito actual a una arquitectura de microservicios. El motivo principal es la escalabilidad independiente. Durante eventos como Black Friday, el servicio de 'Catálogo' sufre lecturas masivas, mientras que 'Pedidos' requiere alta consistencia transaccional. Separarlos nos permite escalar 'Catálogo' con más réplicas sin sobrecargar la base de datos de 'Pedidos'. Además, facilita despliegues independientes.
+
+2. Gestión de Datos
+Aplicaremos el patrón "Database-per-service" para garantizar un acoplamiento débil.
+- Catálogo: Utilizará MongoDB (NoSQL) ya que los productos tienen esquemas flexibles (ej. zapatillas tienen tallas, TVs tienen pulgadas) y prima la disponibilidad (AP en Teorema CAP).
+- Pedidos y Pagos: Utilizarán PostgreSQL (SQL). Aquí necesitamos consistencia fuerte (ACID). Para mantener la consistencia entre Pedidos y Pagos sin usar transacciones distribuidas bloqueantes (2PC), implementaremos el patrón Saga coreografiado mediante eventos de dominio.
+
+3. Resiliencia y Comunicación
+La comunicación entre microservicios será asíncrona mediante Apache Kafka para los flujos críticos. Por ejemplo, al crear un pedido, el servicio emite un evento "OrderCreated", que es consumido por Pagos e Inventario. Esto desacopla temporalmente los sistemas y evita bloqueos si el sistema de pagos externo se cae.
+Para las consultas síncronas que requiera el frontend (a través de un API Gateway), implementaremos Circuit Breakers (usando Resilience4j) y políticas de timeout para evitar avalanchas de errores (cascading failures). En caso de fallo de un microservicio, el API Gateway devolverá respuestas oxidadas (stale data) cacheadas en Redis.

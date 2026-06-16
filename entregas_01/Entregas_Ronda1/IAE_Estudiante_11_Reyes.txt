@@ -1,0 +1,39 @@
+Estudiante: Sara Reyes Ortega
+Asignatura: IA Generativa en Educación (Máster en Tecnología Educativa)
+Tarea: Diseña una actividad de aula para tu asignatura que integre IA generativa de forma pedagógicamente justificada. Incluye: objetivo de aprendizaje, descripción de la actividad, rol del estudiante, rol de la IA, método de evaluación y riesgos. 800 palabras.
+
+---
+
+Mi idea de actividad con IA para clase de inglés
+
+Doy clase de inglés en una academia a adultos, niveles B1-B2. Se me ha ocurrido una actividad que creo que podría funcionar aunque todavía no la he probado y seguro que tiene fallos.
+
+La idea es usar ChatGPT como compañero de conversación. Mis alumnos tienen mucha vergüenza para hablar en inglés y creo que con una IA les daría menos corte porque no les juzga. La actividad sería algo así:
+
+Objetivo: Que los alumnos practiquen inglés hablado sin el bloqueo emocional que les produce hablar con personas reales.
+
+Lo que harían:
+Les pediría que en casa, con la función de voz de ChatGPT, mantengan una conversación de 10 minutos sobre un tema que yo les dé. Por ejemplo: "You're at a hotel and there's a problem with your room. Call the front desk and resolve it." Tendrían que grabar la conversación (ChatGPT guarda el historial) y traerla a clase.
+
+En clase, por parejas, escucharían la conversación del compañero y le darían feedback con una checklist:
+- ¿Usó al menos 3 estructuras del tema de la semana?
+- ¿Se bloqueó y cambió al español? ¿Cuántas veces?
+- ¿El modelo le corrigió algún error? ¿Lo aceptó o lo ignoró?
+
+Lo que haría la IA: Sería el interlocutor. Le pediría que actúe como recepcionista de hotel, que no sea demasiado fácil (que ponga alguna pega, como "sorry, we don't have any other rooms available tonight"), y que corrija errores graves pero no interrumpa constantemente.
+
+Evaluación: La verdad es que aquí es donde flojeo. No sé bien cómo evaluarlo. Creo que lo más justo sería evaluar el progreso, no el nivel absoluto. Quizás grabar una conversación al principio del trimestre y otra al final y comparar. Pero no tengo claro cómo hacer eso de forma objetiva.
+
+Riesgos:
+- Que los alumnos que no tienen ChatGPT de pago no puedan hacer la actividad. La función de voz no sé si está en el plan gratuito. Esto es un problema gordo porque no puedo exigir que paguen.
+- Que se acostumbren a hablar con una IA que siempre es paciente y amable y después no soporten hablar con personas reales que interrumpen, hablan rápido y no corrigen.
+- Que el modelo hable un inglés demasiado perfecto y no les prepare para acentos reales.
+
+Lo que no he resuelto:
+- No sé cómo integrar esto con el temario del libro de texto que me obliga a seguir la academia.
+- No sé si los alumnos trampearán escribiendo en vez de hablando.
+- No tengo claro si esto es una actividad de IA en educación o simplemente usar una app como si fuera un Duolingo caro.
+
+Fuentes: Ninguna académica, la verdad. La idea se me ocurrió después de probar yo misma la función de voz de ChatGPT para practicar francés y ver que me funcionaba. Si hay bibliografía sobre esto, no la conozco.
+
+Declaración de uso de IA: No usé IA para escribir esto. Sí uso ChatGPT habitualmente para practicar idiomas, que es de donde sale la idea.

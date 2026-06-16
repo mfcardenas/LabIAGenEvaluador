@@ -1,0 +1,29 @@
+Estudiante: Wei Chen Domínguez
+Asignatura: Introducción a la Economía (1.º Grado ADE)
+Tarea: Análisis de las causas y consecuencias de la inflación en la eurozona (2022-2024)
+
+---
+
+El impacto económico de la inflación en las familias españolas
+
+La inflación ha tenido un impacto devastador en las familias españolas durante los últimos años. Este informe analiza cómo han cambiado los hábitos de consumo de los hogares y qué medidas ha tomado el gobierno para proteger a los más vulnerables.
+
+Según el INE (2023), la cesta de la compra en España se encareció un 15,7% entre enero de 2021 y diciembre de 2022. Los alimentos fueron la categoría más afectada: el aceite de oliva subió un 73%, la leche un 35% y el pan un 22%. Para una familia media con ingresos de 2.000 euros mensuales, esto supuso un coste adicional de unos 250 euros al mes.
+
+Las familias reaccionaron cambiando sus hábitos de consumo. Un estudio de la OCU (2023) reveló que el 62% de los hogares españoles cambió a marcas blancas, el 48% redujo el consumo de carne y pescado, y el 35% recortó gastos en ocio y restauración. Las cadenas de distribución como Mercadona y Lidl ganaron cuota de mercado frente a supermercados más caros.
+
+El mercado inmobiliario también se vio afectado. La subida de tipos del BCE encareció las hipotecas a tipo variable. Según el Banco de España (2023), la cuota media de una hipoteca variable pasó de 543 euros en enero de 2022 a 841 euros en diciembre de 2023, un aumento del 54,8%. Esto provocó un aumento de la morosidad hipotecaria, aunque menor de lo esperado.
+
+El gobierno español implementó varias medidas: la bonificación del transporte público, la reducción del IVA de alimentos básicos del 4% al 0%, el tope al precio del gas (la "excepción ibérica") y la prórroga de la prohibición de desahucios. Según el Ministerio de Asuntos Económicos (2023), estas medidas evitaron que 1,5 millones de hogares cayeran bajo el umbral de la pobreza.
+
+Sin embargo, estas medidas tuvieron un coste fiscal significativo. El gasto público asociado a las medidas antiinflación ascendió a más de 45.000 millones de euros entre 2022 y 2024, lo que elevó el déficit público al 4,8% del PIB en 2022.
+
+En conclusión, la inflación afectó duramente a las familias españolas, especialmente a las de menores recursos. Las medidas del gobierno mitigaron el impacto pero a costa de un aumento significativo del gasto público. La clave para el futuro es encontrar un equilibrio entre protección social y sostenibilidad fiscal.
+
+Fuentes:
+- Instituto Nacional de Estadística (2023). IPC. Base 2021.
+- Organización de Consumidores y Usuarios (2023). Encuesta de hábitos de consumo.
+- Banco de España (2023). Informe de Estabilidad Financiera, otoño 2023.
+- Ministerio de Asuntos Económicos y Transformación Digital (2023). Informe de seguimiento del Plan de Respuesta.
+
+Declaración de uso de IA: Usé ChatGPT para buscar el dato del porcentaje de subida del aceite de oliva y para verificar que la "excepción ibérica" era de 2022. El resto lo escribí yo.

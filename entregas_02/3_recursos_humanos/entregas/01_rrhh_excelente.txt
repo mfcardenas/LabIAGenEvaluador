@@ -1,0 +1,15 @@
+Resolución del Caso Práctico: Despido Disciplinario Remoto
+Alumno: Roberto Navarro
+
+Para proceder con el despido disciplinario (basado en faltas de asistencia repetidas e injustificadas y disminución del rendimiento), propongo el siguiente plan de acción:
+
+1. Procedimiento Legal:
+Se redactará una carta de despido detallada, especificando los días exactos de ausencia y los datos objetivos de bajada de rendimiento, tal y como exige el Estatuto de los Trabajadores. Al ser un despido disciplinario, no es necesario preaviso de 15 días, pero la carta debe ser irrefutable. Dado que es remoto, se enviará mediante Burofax postal a su domicilio oficial y simultáneamente mediante firma digital certificada (DocuSign o similar) para garantizar la recepción.
+
+2. Plan de Comunicación (Offboarding):
+Convocaremos una videollamada corta (15 min) a primera hora de la mañana. Asistirán el mánager directo y yo (RRHH). 
+El guion será: "Hola [Nombre], te hemos convocado a esta reunión para comunicarte que la empresa ha decidido rescindir tu contrato laboral por motivos disciplinarios con efectos desde hoy, debido a las repetidas ausencias no justificadas que hemos documentado. En este momento estás recibiendo en tu correo la carta oficial con todos los detalles y el finiquito. Sabemos que no es una noticia fácil, pero la decisión es firme y no está sujeta a debate. Te agradecemos el tiempo aquí y te enviaremos instrucciones para devolver el equipo informático."
+Al instante de terminar la llamada, TI revocará todos los accesos a sistemas (Slack, email, repositorios) para evitar sabotajes.
+
+3. Gestión del Equipo:
+Inmediatamente después del despido (15 min más tarde), el mánager convocará una breve reunión con el resto del equipo directo. Se comunicará la salida sin entrar en detalles morbosos para proteger la privacidad del extrabajador ("Os informo de que [Nombre] ya no forma parte de la empresa"). Nos centraremos en tranquilizar al equipo sobre la estabilidad de sus puestos y explicaremos cómo se redistribuirán sus tareas temporalmente hasta contratar un reemplazo. Esto cortará de raíz los rumores.

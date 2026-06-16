@@ -1,0 +1,18 @@
+Alumno: Laura García
+Asignatura: Historia Contemporánea Universal
+Tema: El impacto socioeconómico de la Revolución Industrial
+
+La Revolución Industrial, cuyo inicio se enmarca en la Inglaterra de finales del siglo XVIII, no supuso únicamente una transformación tecnológica, sino una reestructuración completa de las relaciones sociales de producción. Como señala E.P. Thompson en "La formación de la clase obrera en Inglaterra", la clase trabajadora no fue un mero producto pasivo de la fábrica, sino un agente activo que experimentó una alteración drástica de sus condiciones de vida.
+
+Uno de los factores desencadenantes de este cambio socioeconómico fueron las Enclosure Acts (Leyes de Cercamiento). Estas leyes privaron a los campesinos de las tierras comunales, forzando un éxodo rural masivo hacia urbes como Mánchester o Liverpool. Este ejército de reserva industrial, desprovisto de medios de producción, se vio obligado a vender su fuerza de trabajo en condiciones de extrema precariedad.
+
+Las condiciones laborales entre 1780 y 1840 se caracterizaron por jornadas extenuantes de hasta 16 horas, ausencia de normativas de seguridad y la explotación sistemática de trabajo infantil y femenino, justificada por salarios sustancialmente menores a los de los hombres. No fue hasta las Factory Acts de 1833 cuando se intentó regular, de manera muy tímida, la edad mínima laboral, limitándola a nueve años en la industria textil.
+
+A nivel de salarios, el debate sobre el nivel de vida (standard of living debate) sigue dividiendo a historiadores optimistas, que argumentan un aumento del poder adquisitivo a largo plazo, y pesimistas como Hobsbawm, que demuestran que, al menos hasta la década de 1840, la dieta, la esperanza de vida y las condiciones de salubridad urbana sufrieron un deterioro evidente. La proliferación de enfermedades como el cólera en los barrios obreros atestigua esta degradación.
+
+En conclusión, la Revolución Industrial británica sentó las bases del capitalismo moderno a costa de un sufrimiento humano inmenso. El impacto socioeconómico en la clase trabajadora fue profundamente destructivo en sus primeras décadas, alienando al obrero de su entorno tradicional y sumiéndolo en una pobreza urbana sin precedentes, situación que solo comenzaría a revertirse con la consolidación del movimiento sindical y la incipiente legislación social a mediados del siglo XIX.
+
+Bibliografía:
+- Thompson, E. P. (1963). La formación de la clase obrera en Inglaterra.
+- Hobsbawm, E. (1962). La era de la revolución: 1789-1848.
+- Rule, J. (1990). Clase obrera e industrialización.

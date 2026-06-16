@@ -1,0 +1,31 @@
+Estudiante: Elena Fernández Morales
+Asignatura: IA Generativa en Educación (Máster en Tecnología Educativa)
+Tarea 2: Implementa la actividad que diseñaste en la Tarea 1 (o una versión piloto) y escribe un informe de resultados. Si no pudiste implementarla, justifica los obstáculos y propón un rediseño. 800 palabras.
+
+---
+
+Informe de implementación piloto: "El historiador contra la máquina"
+
+Implementé una versión reducida de la actividad con un grupo de 12 estudiantes de 2.º de Bachillerato durante dos sesiones (en lugar de las tres previstas). Ajusté el diseño tras el feedback del profesor: simplifiqué la rúbrica de evaluación y reduje el texto generado a 400 palabras para que diera tiempo en clase.
+
+Sesión 1 (50 min): Generé con ChatGPT un texto sobre la Guerra Civil Española con 4 errores deliberados (cambié a la Guerra Civil porque estábamos en ese tema). Errores incluidos: fecha incorrecta del golpe de Estado (19 de julio en vez de 17-18), confusión entre el POUM y el PCE, una cifra de víctimas exagerada, y un sesgo que presentaba el bando sublevado como "restaurador del orden" sin matices.
+
+Los estudiantes trabajaron en parejas con sus apuntes y el libro de texto como únicas fuentes. Resultado: 5 de 6 parejas encontraron la fecha incorrecta y la cifra exagerada. Solo 2 parejas detectaron la confusión POUM/PCE. Ninguna pareja identificó el sesgo como tal, aunque dos alumnas comentaron que "el tono sonaba raro".
+
+Sesión 2 (50 min): Puesta en común y debate. Revelé el prompt original. La reacción fue intensa: varios estudiantes dijeron que "no se fiarían nunca más de ChatGPT". Maticé: el objetivo no era desconfiar de la IA, sino desarrollar la costumbre de verificar. Les mostré un segundo texto generado con IA que era correcto, para que vieran que la dificultad está en que no puedes saber de antemano si el texto es bueno o malo.
+
+Resultados cualitativos: Los estudiantes reportaron que la actividad fue "la más interesante del trimestre" (encuesta anónima, 10 de 12 respuestas). Tres comentarios representativos: "Me di cuenta de que si no sé el tema, no puedo detectar los errores", "Ahora entiendo por qué la profe insiste en que estudiemos antes de buscar en internet", "Es un poco aterrador que la IA escriba tan bien cosas que están mal."
+
+Ajustes respecto al diseño original:
+1. Eliminé la sesión 3 (reflexión individual) por falta de tiempo. Fue un error: la reflexión escrita es donde se consolida el aprendizaje. En la próxima implementación la haré como tarea para casa.
+2. El sesgo fue demasiado sutil para estudiantes de este nivel. Para la próxima vez, haré el sesgo más evidente o lo trabajaré previamente con un ejercicio de análisis de fuentes primarias.
+3. Añadí un elemento que no estaba en el diseño original: mostrar el prompt. Fue lo que más impacto tuvo. Recomiendo incluirlo siempre.
+
+Limitaciones: 12 estudiantes es una muestra pequeña. No tengo grupo de control. La actividad funciona solo con temas que los estudiantes ya han estudiado (no puedes verificar lo que no sabes). Y depende de que el profesor sea capaz de generar errores creíbles con la IA, lo que requiere dominar tanto la herramienta como el contenido.
+
+Fuentes:
+- Feedback del primer trabajo en esta asignatura (comentarios del profesor sobre la rúbrica y la logística).
+- Bjork, R. A. (1994). "Memory and metamemory considerations in the training of human beings." En Metcalfe & Shimamura (eds.), Metacognition.
+- Encuesta anónima a estudiantes (realizada con Google Forms, 10 respuestas de 12).
+
+Declaración de uso de IA: Usé ChatGPT para generar el texto con errores sobre la Guerra Civil. Probé 3 versiones del prompt hasta conseguir errores creíbles pero detectables. También usé Gemini para verificar que mis propias correcciones eran históricamente precisas (la confusión POUM/PCE tiene matices y quería asegurarme de no cometer yo un error al corregir).

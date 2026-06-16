@@ -1,0 +1,48 @@
+Estudiante: Daniel García Muñoz
+Asignatura: IA Generativa en Educación (Máster en Tecnología Educativa)
+Tarea: Diseña una actividad de aula para tu asignatura que integre IA generativa de forma pedagógicamente justificada. Incluye: objetivo de aprendizaje, descripción de la actividad, rol del estudiante, rol de la IA, método de evaluación y riesgos. 800 palabras.
+
+---
+
+Integración de la Inteligencia Artificial Generativa en el Proceso de Enseñanza-Aprendizaje: Una Propuesta Innovadora
+
+La integración de la Inteligencia Artificial Generativa en el ámbito educativo representa una oportunidad transformadora para mejorar los procesos de enseñanza-aprendizaje. Esta propuesta presenta una actividad innovadora que aprovecha el potencial de las herramientas de IA para crear experiencias educativas personalizadas y significativas.
+
+Objetivo de aprendizaje: Desarrollar competencias digitales y pensamiento crítico en los estudiantes mediante el uso responsable y efectivo de herramientas de IA generativa en el contexto educativo.
+
+Descripción de la actividad:
+
+La actividad se desarrolla en varias fases:
+
+Fase 1 - Exploración: Los estudiantes exploran diferentes herramientas de IA generativa (ChatGPT, Claude, Gemini, etc.) y se familiarizan con sus capacidades y limitaciones. Se les guía para que comprendan cómo funcionan estas herramientas y cuáles son sus aplicaciones potenciales en el ámbito educativo.
+
+Fase 2 - Experimentación: Los estudiantes utilizan las herramientas de IA para generar contenido relacionado con su área de especialización. Se les anima a experimentar con diferentes tipos de prompts y a comparar los resultados obtenidos con diferentes herramientas.
+
+Fase 3 - Reflexión: Los estudiantes reflexionan sobre la experiencia, analizando las fortalezas y debilidades de las herramientas utilizadas, así como las implicaciones éticas y pedagógicas de su uso en el aula.
+
+Fase 4 - Aplicación: Los estudiantes diseñan una propuesta de integración de IA en una actividad educativa de su propia asignatura, teniendo en cuenta los aprendizajes obtenidos en las fases anteriores.
+
+Rol del estudiante: El estudiante asume un papel activo como explorador, experimentador y diseñador de experiencias educativas que integren la IA de manera responsable y efectiva.
+
+Rol de la IA: La IA actúa como herramienta de apoyo al proceso de aprendizaje, facilitando la generación de contenido, la personalización de las experiencias educativas y la retroalimentación inmediata.
+
+Método de evaluación: La evaluación se realizará mediante:
+- Portafolio digital que documente el proceso de exploración y experimentación (40%)
+- Propuesta de integración de IA en una actividad educativa (40%)
+- Participación activa en las sesiones de reflexión grupal (20%)
+
+Riesgos:
+- Dependencia excesiva de las herramientas de IA
+- Dificultades técnicas en el acceso a las herramientas
+- Resistencia al cambio por parte de algunos estudiantes
+- Cuestiones éticas relacionadas con la privacidad y el uso de datos
+
+En conclusión, la integración de la IA generativa en el proceso educativo ofrece oportunidades significativas para la innovación pedagógica. Esta propuesta busca aprovechar el potencial de estas herramientas de manera responsable y efectiva, promoviendo el desarrollo de competencias clave para el siglo XXI.
+
+Fuentes:
+- UNESCO (2023). Guidance for Generative AI in Education and Research.
+- Luckin, R. et al. (2016). Intelligence Unleashed: An argument for AI as a tool for assessment and learning. Pearson.
+- Holmes, W., Bialik, M. y Fadel, C. (2023). Artificial Intelligence in Education: Promises and Implications for Teaching and Learning. Center for Curriculum Redesign.
+- Kasneci, E. et al. (2023). "ChatGPT for good? On opportunities and challenges of large language models for education." Learning and Individual Differences, 103.
+
+Declaración de uso de IA: Utilicé herramientas de IA para apoyar el desarrollo de esta propuesta.

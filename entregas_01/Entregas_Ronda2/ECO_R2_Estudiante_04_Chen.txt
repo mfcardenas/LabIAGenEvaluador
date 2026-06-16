@@ -1,0 +1,37 @@
+Estudiante: Wei Chen Domínguez
+Asignatura: Introducción a la Economía (1.º Grado ADE)
+Tarea 2: Compara la respuesta del BCE a la inflación 2022-2024 con la respuesta de la Reserva Federal. ¿Quién actuó mejor y por qué? 800 palabras. Al menos 4 fuentes.
+
+---
+
+BCE vs Fed: análisis comparativo de política monetaria
+
+Después de la corrección del primer informe, donde me señalaron que había escrito sobre España en vez de sobre la eurozona, esta vez me he centrado en lo que pide la consigna: la comparación entre dos bancos centrales.
+
+La Reserva Federal estadounidense comenzó su endurecimiento monetario en marzo de 2022. El BCE lo hizo en julio de 2022. Ambos partían de tipos cercanos a cero. La Fed subió hasta el 5,25-5,50% y el BCE hasta el 4,50%.
+
+Para comparar quién actuó mejor, he construido una tabla con los datos que he podido encontrar:
+
+| Indicador | Fed (EE.UU.) | BCE (Eurozona) |
+|-----------|-------------|----------------|
+| Inicio subidas | Marzo 2022 | Julio 2022 |
+| Tipo máximo | 5,25-5,50% | 4,50% |
+| Inflación pico | 9,1% (jun 2022) | 10,6% (oct 2022) |
+| Inflación dic 2023 | 3,4% | 2,9% |
+| PIB 2023 | +2,5% | +0,4% |
+
+A la vista de los datos, la Fed fue más rápida y más agresiva, y su economía sufrió menos. Pero mi conclusión es que no es una comparación justa por dos motivos.
+
+Primero: el BCE tiene que coordinar 20 países. Subir tipos puede ayudar a Alemania pero hundir a Grecia. La Fed solo gestiona una economía nacional.
+
+Segundo: la inflación europea era más de oferta (energía) y la americana más de demanda (estímulos fiscales). Subir tipos funciona mejor contra la demanda que contra la oferta.
+
+No he podido encontrar muchas fuentes académicas sobre este tema concreto porque es muy reciente. He usado datos de Eurostat y FRED directamente.
+
+Fuentes:
+- Eurostat (2024). HICP data.
+- FRED (2024). Federal Funds Rate.
+- FMI (2024). World Economic Outlook, abril 2024.
+- BCE (2023). Informe Anual 2022.
+
+Declaración de uso de IA: Usé ChatGPT para preguntar "¿cuál fue la inflación máxima en la eurozona en 2022?" porque no encontraba el dato en Eurostat. El dato que me dio (10,6% en octubre 2022) lo verifiqué en Eurostat y era correcto. No usé IA para la redacción.

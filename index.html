@@ -1,0 +1,2873 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback Educativo con IA Local — Ollama</title>
+    <meta name="description" content="Herramienta para profesores: revisa y corrige trabajos educativos con modelos de IA local (Ollama). Sin nube, sin datos compartidos.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* ═══════════════════════════════════════════
+           DESIGN TOKENS
+           ═══════════════════════════════════════════ */
+        :root {
+            --bg-deep: #0a0e17;
+            --bg-base: #0f1419;
+            --bg-surface: #151b25;
+            --bg-elevated: #1a2233;
+            --bg-card: #1e2a3a;
+            --border-subtle: #253040;
+            --border-default: #30404d;
+            --border-active: #58a6ff;
+
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --text-muted: #6e7681;
+            --text-accent: #79c0ff;
+
+            --accent-blue: #58a6ff;
+            --accent-blue-dim: #1f6feb;
+            --accent-green: #3fb950;
+            --accent-green-dim: #238636;
+            --accent-amber: #d29922;
+            --accent-red: #f85149;
+            --accent-purple: #bc8cff;
+
+            --glass-bg: rgba(22, 33, 50, 0.65);
+            --glass-border: rgba(88, 166, 255, 0.12);
+            --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+
+            --sidebar-width: 320px;
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+
+            --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+            --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace;
+
+            --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-smooth: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ═══════════════════════════════════════════
+           RESET & BASE
+           ═══════════════════════════════════════════ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 15px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-deep);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* subtle animated gradient background */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 20% 10%, rgba(31, 111, 235, 0.08), transparent),
+                radial-gradient(ellipse 60% 50% at 80% 90%, rgba(188, 140, 255, 0.06), transparent);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        ::selection {
+            background: var(--accent-blue-dim);
+            color: var(--text-primary);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-subtle);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--border-default);
+        }
+
+        /* ═══════════════════════════════════════════
+           LAYOUT
+           ═══════════════════════════════════════════ */
+        .app-layout {
+            display: flex;
+            min-height: 100vh;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ═══════════════════════════════════════════
+           SIDEBAR
+           ═══════════════════════════════════════════ */
+        .sidebar {
+            width: var(--sidebar-width);
+            min-width: var(--sidebar-width);
+            background: var(--bg-surface);
+            border-right: 1px solid var(--border-subtle);
+            display: flex;
+            flex-direction: column;
+            transition: transform var(--transition-smooth), margin-left var(--transition-smooth);
+            overflow-y: auto;
+            position: relative;
+            z-index: 20;
+        }
+
+        .sidebar.collapsed {
+            margin-left: calc(-1 * var(--sidebar-width));
+        }
+
+        .sidebar-header {
+            padding: 20px 20px 12px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .sidebar-header h2 {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sidebar-section {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .sidebar-section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 8px 12px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+            outline: none;
+        }
+
+        .form-input:focus, .form-select:focus {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.15);
+        }
+
+        .form-select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%238b949e' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            padding-right: 32px;
+        }
+
+        .slider-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .slider-group input[type="range"] {
+            flex: 1;
+            -webkit-appearance: none;
+            appearance: none;
+            height: 4px;
+            background: var(--border-subtle);
+            border-radius: 2px;
+            outline: none;
+        }
+
+        .slider-group input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--accent-blue);
+            cursor: pointer;
+            box-shadow: 0 0 6px rgba(88, 166, 255, 0.4);
+            transition: transform var(--transition-fast);
+        }
+
+        .slider-group input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.2);
+        }
+
+        .slider-value {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--text-accent);
+            min-width: 36px;
+            text-align: right;
+        }
+
+        /* Connection status */
+        .connection-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 0.82rem;
+            font-weight: 500;
+            margin-top: 8px;
+        }
+
+        .connection-status.connected {
+            background: rgba(63, 185, 80, 0.1);
+            border: 1px solid rgba(63, 185, 80, 0.25);
+            color: var(--accent-green);
+        }
+
+        .connection-status.disconnected {
+            background: rgba(248, 81, 73, 0.1);
+            border: 1px solid rgba(248, 81, 73, 0.25);
+            color: var(--accent-red);
+        }
+
+        .connection-status.checking {
+            background: rgba(210, 153, 34, 0.1);
+            border: 1px solid rgba(210, 153, 34, 0.25);
+            color: var(--accent-amber);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: currentColor;
+            flex-shrink: 0;
+        }
+
+        .status-dot.pulse {
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        /* ═══════════════════════════════════════════
+           SIDEBAR TOGGLE
+           ═══════════════════════════════════════════ */
+        .sidebar-toggle {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 30;
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-sm);
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all var(--transition-fast);
+        }
+
+        .sidebar-toggle:hover {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border-color: var(--border-default);
+        }
+
+        .sidebar:not(.collapsed) ~ .main-content .sidebar-toggle,
+        .sidebar:not(.collapsed) ~ .sidebar-toggle {
+            left: calc(var(--sidebar-width) + 16px);
+        }
+
+        /* ═══════════════════════════════════════════
+           MAIN CONTENT
+           ═══════════════════════════════════════════ */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            transition: margin-left var(--transition-smooth);
+            padding: 24px 32px;
+        }
+
+        .main-header {
+            margin-bottom: 28px;
+            padding-left: 48px;
+        }
+
+        .main-header h1 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 4px;
+        }
+
+        .main-header p {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        /* ═══════════════════════════════════════════
+           CARDS
+           ═══════════════════════════════════════════ */
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: var(--glass-shadow);
+            transition: border-color var(--transition-fast);
+        }
+
+        .card:hover {
+            border-color: rgba(88, 166, 255, 0.22);
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-title .icon {
+            font-size: 1.2rem;
+        }
+
+        /* ═══════════════════════════════════════════
+           TEXTAREA
+           ═══════════════════════════════════════════ */
+        .text-area {
+            width: 100%;
+            min-height: 120px;
+            padding: 14px 16px;
+            background: var(--bg-base);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-family: var(--font-mono);
+            font-size: 0.84rem;
+            line-height: 1.6;
+            resize: vertical;
+            outline: none;
+            transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+        }
+
+        .text-area:focus {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.12);
+        }
+
+        .text-area::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* ═══════════════════════════════════════════
+           FILE UPLOAD ZONES
+           ═══════════════════════════════════════════ */
+        .upload-zone {
+            border: 2px dashed var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            position: relative;
+        }
+
+        .upload-zone:hover {
+            border-color: var(--accent-blue);
+            background: rgba(88, 166, 255, 0.04);
+        }
+
+        .upload-zone.dragover {
+            border-color: var(--accent-blue);
+            background: rgba(88, 166, 255, 0.08);
+            transform: scale(1.01);
+        }
+
+        .upload-zone input[type="file"] {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .upload-icon {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            opacity: 0.6;
+        }
+
+        .upload-text {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+        }
+
+        .upload-text strong {
+            color: var(--accent-blue);
+        }
+
+        .upload-hint {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        /* File chips */
+        .file-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .file-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            animation: chipIn 0.3s ease;
+        }
+
+        @keyframes chipIn {
+            from { opacity: 0; transform: scale(0.85); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .file-chip .chip-icon {
+            color: var(--accent-blue);
+        }
+
+        .file-chip .chip-remove {
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: color var(--transition-fast);
+            background: none;
+            border: none;
+            font-size: 1rem;
+            line-height: 1;
+            padding: 0;
+        }
+
+        .file-chip .chip-remove:hover {
+            color: var(--accent-red);
+        }
+
+        /* Upload mode toggle */
+        .upload-mode-toggle {
+            display: flex;
+            gap: 2px;
+            background: var(--bg-base);
+            border-radius: var(--radius-sm);
+            padding: 2px;
+            margin-bottom: 14px;
+        }
+
+        .upload-mode-btn {
+            flex: 1;
+            padding: 7px 14px;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            font-weight: 500;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .upload-mode-btn.active {
+            background: var(--accent-blue-dim);
+            color: #fff;
+        }
+
+        /* ═══════════════════════════════════════════
+           ACTION BUTTONS
+           ═══════════════════════════════════════════ */
+        .actions-bar {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-sans);
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            text-decoration: none;
+        }
+
+        .btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-blue-dim), var(--accent-blue));
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(88, 166, 255, 0.25);
+        }
+
+        .btn-primary:not(:disabled):hover {
+            box-shadow: 0 6px 20px rgba(88, 166, 255, 0.4);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+        }
+
+        .btn-secondary:not(:disabled):hover {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border-color: var(--border-default);
+        }
+
+        .btn-danger {
+            background: rgba(248, 81, 73, 0.15);
+            border: 1px solid rgba(248, 81, 73, 0.3);
+            color: var(--accent-red);
+        }
+
+        .btn-danger:not(:disabled):hover {
+            background: rgba(248, 81, 73, 0.25);
+        }
+
+        /* ═══════════════════════════════════════════
+           PROGRESS BAR
+           ═══════════════════════════════════════════ */
+        .progress-container {
+            display: none;
+            margin-bottom: 20px;
+        }
+
+        .progress-container.visible {
+            display: block;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 0.82rem;
+        }
+
+        .progress-label {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .progress-count {
+            color: var(--accent-blue);
+            font-family: var(--font-mono);
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: var(--bg-elevated);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-blue-dim), var(--accent-blue));
+            border-radius: 3px;
+            transition: width 0.5s ease;
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(100%); }
+        }
+
+        /* ═══════════════════════════════════════════
+           FEEDBACK RESULTS
+           ═══════════════════════════════════════════ */
+        .results-section {
+            margin-top: 8px;
+        }
+
+        .result-item {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            margin-bottom: 12px;
+            overflow: hidden;
+            transition: border-color var(--transition-fast);
+            animation: resultIn 0.4s ease;
+        }
+
+        @keyframes resultIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-item:hover {
+            border-color: var(--border-default);
+        }
+
+        .result-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            cursor: pointer;
+            user-select: none;
+            transition: background var(--transition-fast);
+        }
+
+        .result-header:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .result-header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .result-status {
+            font-size: 1.1rem;
+        }
+
+        .result-filename {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .result-meta {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+        }
+
+        .result-toggle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            transition: transform var(--transition-fast);
+        }
+
+        .result-item.expanded .result-toggle {
+            transform: rotate(180deg);
+        }
+
+        .result-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+
+        .result-item.expanded .result-body {
+            max-height: 5000px;
+        }
+
+        .result-content {
+            padding: 0 18px 18px;
+        }
+
+        .result-tabs {
+            display: flex;
+            gap: 2px;
+            background: var(--bg-base);
+            border-radius: var(--radius-sm);
+            padding: 2px;
+            margin-bottom: 14px;
+        }
+
+        .result-tab {
+            flex: 1;
+            padding: 6px 12px;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-family: var(--font-sans);
+            font-size: 0.78rem;
+            font-weight: 500;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .result-tab.active {
+            background: var(--bg-elevated);
+            color: var(--text-primary);
+        }
+
+        .result-tab-content {
+            display: none;
+        }
+
+        .result-tab-content.active {
+            display: block;
+        }
+
+        .original-text {
+            background: var(--bg-base);
+            border-radius: var(--radius-sm);
+            padding: 14px 16px;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            max-height: 300px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+            line-height: 1.6;
+        }
+
+        .feedback-text {
+            background: var(--bg-base);
+            border-radius: var(--radius-sm);
+            padding: 16px 18px;
+            font-size: 0.88rem;
+            line-height: 1.75;
+            color: var(--text-primary);
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        /* Markdown rendering */
+        .feedback-text h1, .feedback-text h2, .feedback-text h3,
+        .feedback-text h4, .feedback-text h5, .feedback-text h6 {
+            color: var(--text-primary);
+            margin: 1em 0 0.5em;
+            font-weight: 600;
+        }
+        .feedback-text h1 { font-size: 1.3rem; }
+        .feedback-text h2 { font-size: 1.15rem; }
+        .feedback-text h3 { font-size: 1.05rem; }
+
+        .feedback-text p {
+            margin-bottom: 0.8em;
+        }
+
+        .feedback-text strong {
+            color: var(--accent-blue);
+            font-weight: 600;
+        }
+
+        .feedback-text em {
+            color: var(--accent-purple);
+        }
+
+        .feedback-text ul, .feedback-text ol {
+            padding-left: 1.5em;
+            margin-bottom: 0.8em;
+        }
+
+        .feedback-text li {
+            margin-bottom: 0.3em;
+        }
+
+        .feedback-text code {
+            background: var(--bg-elevated);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: var(--font-mono);
+            font-size: 0.85em;
+            color: var(--accent-amber);
+        }
+
+        .feedback-text blockquote {
+            border-left: 3px solid var(--accent-blue-dim);
+            padding: 8px 14px;
+            margin: 0.8em 0;
+            background: rgba(31, 111, 235, 0.06);
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            color: var(--text-secondary);
+        }
+
+        .feedback-text table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0.8em 0;
+            font-size: 0.85rem;
+        }
+
+        .feedback-text th, .feedback-text td {
+            border: 1px solid var(--border-subtle);
+            padding: 8px 12px;
+            text-align: left;
+        }
+
+        .feedback-text th {
+            background: var(--bg-elevated);
+            font-weight: 600;
+            color: var(--accent-blue);
+        }
+
+        .feedback-text hr {
+            border: none;
+            border-top: 1px solid var(--border-subtle);
+            margin: 1em 0;
+        }
+
+        /* Streaming cursor */
+        .streaming-cursor {
+            display: inline-block;
+            width: 8px;
+            height: 16px;
+            background: var(--accent-blue);
+            border-radius: 1px;
+            animation: blink 0.8s infinite;
+            vertical-align: text-bottom;
+            margin-left: 2px;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* ═══════════════════════════════════════════
+           EMPTY STATE
+           ═══════════════════════════════════════════ */
+        .empty-state {
+            text-align: center;
+            padding: 48px 24px;
+            color: var(--text-muted);
+        }
+
+        .empty-state .icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .empty-state p {
+            font-size: 0.9rem;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        /* ═══════════════════════════════════════════
+           GRID LAYOUT FOR UPLOAD CARDS
+           ═══════════════════════════════════════════ */
+        .upload-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .upload-grid .card.full-width {
+            grid-column: 1 / -1;
+        }
+
+        /* ═══════════════════════════════════════════
+           TOAST NOTIFICATIONS
+           ═══════════════════════════════════════════ */
+        .toast-container {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 100;
+            display: flex;
+            flex-direction: column-reverse;
+            gap: 8px;
+        }
+
+        .toast {
+            padding: 12px 18px;
+            border-radius: var(--radius-sm);
+            font-size: 0.84rem;
+            font-weight: 500;
+            color: #fff;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            animation: toastIn 0.4s ease, toastOut 0.4s ease 3.5s forwards;
+            max-width: 380px;
+        }
+
+        .toast.success {
+            background: linear-gradient(135deg, var(--accent-green-dim), var(--accent-green));
+        }
+
+        .toast.error {
+            background: linear-gradient(135deg, #a01a1a, var(--accent-red));
+        }
+
+        .toast.info {
+            background: linear-gradient(135deg, var(--accent-blue-dim), var(--accent-blue));
+        }
+
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateY(20px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes toastOut {
+            from { opacity: 1; transform: translateY(0); }
+            to { opacity: 0; transform: translateY(-10px); }
+        }
+
+        /* ═══════════════════════════════════════════
+           RESPONSIVE
+           ═══════════════════════════════════════════ */
+        @media (max-width: 900px) {
+            .upload-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .main-content {
+                padding: 16px;
+            }
+
+            .sidebar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                height: 100vh;
+                z-index: 50;
+                box-shadow: 8px 0 32px rgba(0, 0, 0, 0.5);
+            }
+
+            .sidebar.collapsed {
+                transform: translateX(-100%);
+                margin-left: 0;
+            }
+
+            .sidebar:not(.collapsed) ~ .sidebar-toggle {
+                left: calc(var(--sidebar-width) + 16px);
+            }
+        }
+
+        /* ═══════════════════════════════════════════
+           INFO BANNER
+           ═══════════════════════════════════════════ */
+        .info-banner {
+            background: rgba(88, 166, 255, 0.06);
+            border: 1px solid rgba(88, 166, 255, 0.15);
+            border-radius: var(--radius-md);
+            padding: 14px 18px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .info-banner .icon {
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        /* Helper for textarea with file upload */
+        .text-or-file {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .text-or-file .or-divider {
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .file-input-inline {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .file-input-inline input[type="file"] {
+            display: none;
+        }
+
+        .file-input-inline .btn {
+            font-size: 0.8rem;
+            padding: 6px 14px;
+        }
+
+        .file-input-inline .file-name {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+        }
+
+        /* ═══════════════════════════════════════════
+           EDITABLE PREVIEW (replaces inline textareas)
+           ═══════════════════════════════════════════ */
+        .editable-preview {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .preview-box {
+            background: var(--bg-base);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            max-height: 90px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: border-color var(--transition-fast);
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .preview-box:hover {
+            border-color: var(--accent-blue);
+        }
+
+        .preview-box::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 36px;
+            background: linear-gradient(transparent, var(--bg-base));
+            pointer-events: none;
+        }
+
+        .preview-box.empty {
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .preview-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .preview-actions .char-count {
+            font-size: 0.73rem;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            margin-left: auto;
+        }
+
+        /* Sidebar preview (compact) */
+        .sidebar .preview-box {
+            max-height: 60px;
+            font-size: 0.78rem;
+            padding: 10px 12px;
+        }
+
+        .sidebar .preview-actions .btn {
+            font-size: 0.76rem;
+            padding: 5px 10px;
+        }
+
+        /* ═══════════════════════════════════════════
+           FULLSCREEN MODAL EDITOR
+           ═══════════════════════════════════════════ */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-container {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-lg);
+            width: min(92vw, 900px);
+            height: min(88vh, 720px);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+            transform: scale(0.92) translateY(20px);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .modal-overlay.open .modal-container {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 24px;
+            border-bottom: 1px solid var(--border-subtle);
+            flex-shrink: 0;
+        }
+
+        .modal-header h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modal-header .modal-close {
+            width: 34px;
+            height: 34px;
+            border-radius: var(--radius-sm);
+            background: transparent;
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+        }
+
+        .modal-header .modal-close:hover {
+            background: var(--bg-elevated);
+            color: var(--text-primary);
+            border-color: var(--border-default);
+        }
+
+        .modal-body {
+            flex: 1;
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        .modal-body textarea {
+            flex: 1;
+            width: 100%;
+            padding: 16px 18px;
+            background: var(--bg-base);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            resize: none;
+            outline: none;
+            transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+        }
+
+        .modal-body textarea:focus {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.12);
+        }
+
+        .modal-body textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        .modal-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 24px;
+            border-top: 1px solid var(--border-subtle);
+            flex-shrink: 0;
+        }
+
+        .modal-footer .modal-char-count {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+        }
+
+        .modal-footer .modal-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* ═══════════════════════════════════════════
+           HELP MODAL
+           ═══════════════════════════════════════════ */
+        .help-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            z-index: 210;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .help-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .help-container {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-lg);
+            width: min(94vw, 780px);
+            height: min(90vh, 800px);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+            transform: scale(0.92) translateY(20px);
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .help-overlay.open .help-container {
+            transform: scale(1) translateY(0);
+        }
+
+        .help-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 24px;
+            border-bottom: 1px solid var(--border-subtle);
+            flex-shrink: 0;
+        }
+
+        .help-header h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .help-body {
+            flex: 1;
+            padding: 24px 28px;
+            overflow-y: auto;
+            font-size: 0.9rem;
+            line-height: 1.75;
+            color: var(--text-primary);
+        }
+
+        .help-body h2 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin: 1.6em 0 0.6em;
+            color: var(--accent-blue);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .help-body h2:first-child {
+            margin-top: 0;
+        }
+
+        .help-body h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin: 1.2em 0 0.4em;
+            color: var(--text-primary);
+        }
+
+        .help-body p {
+            margin-bottom: 0.7em;
+            color: var(--text-secondary);
+        }
+
+        .help-body code {
+            background: var(--bg-elevated);
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-family: var(--font-mono);
+            font-size: 0.88em;
+            color: var(--accent-amber);
+        }
+
+        .help-body pre {
+            background: var(--bg-base);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            padding: 12px 16px;
+            font-family: var(--font-mono);
+            font-size: 0.84rem;
+            line-height: 1.6;
+            overflow-x: auto;
+            margin: 0.6em 0 1em;
+            color: var(--text-primary);
+        }
+
+        .help-body ul, .help-body ol {
+            padding-left: 1.4em;
+            margin-bottom: 0.8em;
+            color: var(--text-secondary);
+        }
+
+        .help-body li {
+            margin-bottom: 0.35em;
+        }
+
+        .help-body .tip-box {
+            background: rgba(63, 185, 80, 0.08);
+            border: 1px solid rgba(63, 185, 80, 0.2);
+            border-radius: var(--radius-sm);
+            padding: 12px 16px;
+            margin: 0.8em 0;
+            font-size: 0.85rem;
+        }
+
+        .help-body .tip-box strong {
+            color: var(--accent-green);
+        }
+
+        .help-body .warn-box {
+            background: rgba(210, 153, 34, 0.08);
+            border: 1px solid rgba(210, 153, 34, 0.2);
+            border-radius: var(--radius-sm);
+            padding: 12px 16px;
+            margin: 0.8em 0;
+            font-size: 0.85rem;
+        }
+
+        .help-body .warn-box strong {
+            color: var(--accent-amber);
+        }
+
+        .help-body table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0.8em 0 1.2em;
+            font-size: 0.84rem;
+        }
+
+        .help-body th, .help-body td {
+            border: 1px solid var(--border-subtle);
+            padding: 8px 12px;
+            text-align: left;
+        }
+
+        .help-body th {
+            background: var(--bg-elevated);
+            font-weight: 600;
+            color: var(--accent-blue);
+        }
+
+        .help-body td {
+            color: var(--text-secondary);
+        }
+
+        .help-body .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--accent-blue-dim);
+            color: #fff;
+            font-size: 0.78rem;
+            font-weight: 700;
+            margin-right: 8px;
+            flex-shrink: 0;
+        }
+
+        /* Sidebar help button */
+        .sidebar-help-section {
+            padding: 12px 20px 16px;
+            border-top: 1px solid var(--border-subtle);
+            margin-top: auto;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- ═══ APP LAYOUT ═══ -->
+    <div class="app-layout">
+
+        <!-- ═══ SIDEBAR ═══ -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>⚙️ Configuración del Modelo</h2>
+            </div>
+
+            <!-- Connection -->
+            <div class="sidebar-section">
+                <div class="section-title">Conexión Ollama</div>
+                <div class="form-group">
+                    <label class="form-label" for="ollamaUrl">URL del servidor</label>
+                    <input type="text" class="form-input" id="ollamaUrl" value="http://localhost:11434" placeholder="http://localhost:11434">
+                </div>
+                <div class="form-group">
+                    <button class="btn btn-secondary" id="btnTestConnection" style="width:100%">🔄 Comprobar conexión</button>
+                </div>
+                <div class="connection-status checking" id="connectionStatus">
+                    <span class="status-dot pulse"></span>
+                    <span id="connectionText">Sin comprobar</span>
+                </div>
+            </div>
+
+            <!-- Model selection -->
+            <div class="sidebar-section">
+                <div class="section-title">Modelo</div>
+                <div class="form-group">
+                    <label class="form-label" for="modelSelect">Modelo a utilizar</label>
+                    <select class="form-select" id="modelSelect" disabled>
+                        <option value="">— Conectar primero —</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Parameters -->
+            <div class="sidebar-section">
+                <div class="section-title">Parámetros de generación</div>
+                <div class="form-group">
+                    <label class="form-label">Temperatura</label>
+                    <div class="slider-group">
+                        <input type="range" id="temperature" min="0" max="2" step="0.1" value="0.3">
+                        <span class="slider-value" id="temperatureValue">0.3</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Top-P</label>
+                    <div class="slider-group">
+                        <input type="range" id="topP" min="0" max="1" step="0.05" value="0.9">
+                        <span class="slider-value" id="topPValue">0.9</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="maxTokens">Máx. tokens de respuesta</label>
+                    <input type="number" class="form-input" id="maxTokens" value="4096" min="256" max="32768" step="256">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">System prompt (opcional)</label>
+                    <div class="editable-preview">
+                        <div class="preview-box empty" id="systemPromptPreview" onclick="openModal('systemPrompt')">Sin definir — clic para editar</div>
+                        <div class="preview-actions">
+                            <button class="btn btn-secondary" onclick="openModal('systemPrompt')">✏️ Editar</button>
+                            <span class="char-count" id="systemPromptCount"></span>
+                        </div>
+                    </div>
+                    <textarea class="text-area" id="systemPrompt" style="display:none" placeholder="Instrucciones de sistema adicionales para el modelo..."></textarea>
+                </div>
+            </div>
+
+            <!-- Help & Guide -->
+            <div class="sidebar-help-section">
+                <button class="btn btn-secondary" id="btnGuide" style="width:100%; margin-bottom: 8px;">📘 Guion de Trabajo (Taller)</button>
+                <button class="btn btn-secondary" id="btnHelp" style="width:100%">📖 Ayuda: Configurar Ollama</button>
+            </div>
+        </aside>
+
+        <!-- ═══ SIDEBAR TOGGLE ═══ -->
+        <button class="sidebar-toggle" id="sidebarToggle" title="Mostrar/ocultar configuración">☰</button>
+
+        <!-- ═══ MAIN CONTENT ═══ -->
+        <main class="main-content">
+            <div class="main-header">
+                <h1>📝 Feedback Educativo con IA Local</h1>
+                <p>Revisa y corrige entregas de estudiantes usando modelos de Ollama. Todo en local, sin enviar datos fuera.</p>
+            </div>
+
+            <div class="info-banner" id="infoBanner">
+                <span class="icon">💡</span>
+                <div>
+                    <strong>Cómo empezar:</strong> Configura tu conexión a Ollama en el panel lateral, escribe tu prompt de corrección, sube la rúbrica y las entregas de los estudiantes, y pulsa <em>Iniciar Evaluación</em>.
+                </div>
+            </div>
+
+            <!-- ═══ UPLOAD SECTION ═══ -->
+            <div class="upload-grid">
+
+                <!-- Prompt principal -->
+                <div class="card full-width" id="cardPrompt">
+                    <div class="card-title"><span class="icon">📋</span> Prompt de Corrección</div>
+                    <div class="editable-preview">
+                        <div class="preview-box empty" id="promptPreview" onclick="openModal('prompt')">Sin definir — haz clic para escribir las instrucciones de corrección</div>
+                        <div class="preview-actions">
+                            <button class="btn btn-secondary" onclick="openModal('prompt')">✏️ Editar prompt</button>
+                            <span class="char-count" id="promptCount"></span>
+                        </div>
+                    </div>
+                    <textarea id="promptText" style="display:none" placeholder="Escribe aquí las instrucciones principales para la corrección..."></textarea>
+                </div>
+
+                <!-- Rúbrica -->
+                <div class="card" id="cardRubric">
+                    <div class="card-title"><span class="icon">📐</span> Rúbrica</div>
+                    <div class="text-or-file">
+                        <div class="editable-preview">
+                            <div class="preview-box empty" id="rubricPreview" onclick="openModal('rubric')">Sin definir — haz clic para escribir o editar la rúbrica</div>
+                            <div class="preview-actions">
+                                <button class="btn btn-secondary" onclick="openModal('rubric')">✏️ Editar rúbrica</button>
+                                <button class="btn btn-secondary" id="btnUploadRubric">📄 Subir (.txt / .csv)</button>
+                                <span class="file-name" id="rubricFileName"></span>
+                                <span class="char-count" id="rubricCount"></span>
+                                <input type="file" id="rubricFile" accept=".txt,.md,.text,.csv" style="display:none">
+                            </div>
+                        </div>
+                        <textarea id="rubricText" style="display:none" placeholder="Pega aquí tu rúbrica..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Documentos extra -->
+                <div class="card" id="cardExtras">
+                    <div class="card-title"><span class="icon">📎</span> Documentos Complementarios</div>
+                    <div class="upload-zone" id="extrasDropZone">
+                        <input type="file" id="extrasFiles" accept=".txt,.md,.text" multiple>
+                        <div class="upload-icon">📂</div>
+                        <div class="upload-text">Arrastra ficheros aquí o <strong>haz clic</strong></div>
+                        <div class="upload-hint">Guía docente, apuntes, bibliografía... (opcional, .txt)</div>
+                    </div>
+                    <div class="file-chips" id="extrasChips"></div>
+                </div>
+
+                <!-- Entregas -->
+                <div class="card full-width" id="cardSubmissions">
+                    <div class="card-title"><span class="icon">📨</span> Entregas de Estudiantes</div>
+                    <div class="upload-mode-toggle">
+                        <button class="upload-mode-btn active" data-mode="files" id="modeFiles">📄 Ficheros individuales</button>
+                        <button class="upload-mode-btn" data-mode="folder" id="modeFolder">📁 Carpeta completa</button>
+                    </div>
+                    <div class="upload-zone" id="submissionsDropZone">
+                        <input type="file" id="submissionsFiles" accept=".txt,.md,.text" multiple>
+                        <div class="upload-icon">📨</div>
+                        <div class="upload-text">Arrastra las entregas aquí o <strong>haz clic</strong></div>
+                        <div class="upload-hint">Ficheros .txt — una entrega por fichero</div>
+                    </div>
+                    <div class="file-chips" id="submissionsChips"></div>
+                </div>
+            </div>
+
+            <!-- ═══ ACTIONS ═══ -->
+            <div class="actions-bar">
+                <button class="btn btn-primary" id="btnStart" disabled>▶ Iniciar Evaluación</button>
+                <button class="btn btn-danger" id="btnStop" disabled style="display:none">⏹ Detener</button>
+                <button class="btn btn-secondary" id="btnExport" disabled>📥 Exportar todo (.md)</button>
+                <button class="btn btn-secondary" id="btnClearResults" disabled>🗑️ Limpiar resultados</button>
+            </div>
+
+            <!-- ═══ PROGRESS ═══ -->
+            <div class="progress-container" id="progressContainer">
+                <div class="progress-info">
+                    <span class="progress-label" id="progressLabel">Procesando entregas...</span>
+                    <span class="progress-count" id="progressCount">0 / 0</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- ═══ RESULTS ═══ -->
+            <div class="results-section" id="resultsSection">
+                <div class="empty-state" id="emptyState">
+                    <div class="icon">📭</div>
+                    <p>Los resultados de la evaluación aparecerán aquí. Configura tus materiales y pulsa "Iniciar Evaluación".</p>
+                </div>
+                <div id="resultsList"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ═══ FULLSCREEN MODAL EDITOR ═══ -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3 id="modalTitle">✏️ Editar</h3>
+                <button class="modal-close" id="modalClose" title="Cerrar sin guardar">&times;</button>
+            </div>
+            <div class="modal-body">
+                <textarea id="modalTextarea" placeholder="Escribe aquí..."></textarea>
+            </div>
+            <div class="modal-footer">
+                <span class="modal-char-count" id="modalCharCount">0 caracteres</span>
+                <div class="modal-buttons">
+                    <button class="btn btn-secondary" id="modalCancel">Cancelar</button>
+                    <button class="btn btn-primary" id="modalSave">💾 Guardar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══ HELP MODAL ═══ -->
+    <div class="help-overlay" id="helpOverlay">
+        <div class="help-container">
+            <div class="help-header">
+                <h3>📖 Guía de configuración de Ollama</h3>
+                <button class="modal-close" id="helpClose" title="Cerrar">&times;</button>
+            </div>
+            <div class="help-body">
+
+                <h2>🚀 ¿Qué es Ollama?</h2>
+                <p>Ollama es una herramienta que permite ejecutar <strong>modelos de lenguaje (LLM)</strong> directamente en tu ordenador, sin necesidad de conexión a Internet ni de enviar datos a ningún servidor externo. Es gratuita y de código abierto.</p>
+                <div class="tip-box">
+                    <strong>💡 Ventaja principal:</strong> Tus datos y los trabajos de los estudiantes nunca salen de tu ordenador. Total privacidad.
+                </div>
+
+                <h2><span class="step-number">1</span> Instalar Ollama</h2>
+                <h3>Windows</h3>
+                <ol>
+                    <li>Ve a <code>https://ollama.com/download</code></li>
+                    <li>Descarga el instalador de Windows (.exe)</li>
+                    <li>Ejecuta el instalador y sigue las instrucciones</li>
+                    <li>Ollama se instalará y quedará disponible en la terminal</li>
+                </ol>
+                <h3>macOS</h3>
+                <ol>
+                    <li>Ve a <code>https://ollama.com/download</code> y descarga la app para Mac</li>
+                    <li>Arrastra Ollama a tu carpeta de Aplicaciones</li>
+                    <li>Ábrela una vez para completar la instalación</li>
+                </ol>
+                <h3>Linux</h3>
+                <pre>curl -fsSL https://ollama.com/install.sh | sh</pre>
+
+                <h2><span class="step-number">2</span> Descargar un modelo</h2>
+                <p>Después de instalar, abre una terminal (PowerShell en Windows, Terminal en Mac/Linux) y ejecuta:</p>
+                <pre>ollama pull llama3.2</pre>
+                <p>Esto descargará el modelo <strong>Llama 3.2</strong> (3B parámetros). La primera descarga tarda unos minutos dependiendo de tu conexión.</p>
+
+                <h3>Modelos recomendados para evaluación educativa</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Modelo</th>
+                            <th>Tamaño</th>
+                            <th>RAM mínima</th>
+                            <th>Calidad</th>
+                            <th>Velocidad</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>llama3.2</code></td>
+                            <td>2 GB</td>
+                            <td>4 GB</td>
+                            <td>⭐⭐⭐</td>
+                            <td>Muy rápido</td>
+                        </tr>
+                        <tr>
+                            <td><code>llama3.1:8b</code></td>
+                            <td>4.7 GB</td>
+                            <td>8 GB</td>
+                            <td>⭐⭐⭐⭐</td>
+                            <td>Rápido</td>
+                        </tr>
+                        <tr>
+                            <td><code>mistral</code></td>
+                            <td>4.1 GB</td>
+                            <td>8 GB</td>
+                            <td>⭐⭐⭐⭐</td>
+                            <td>Rápido</td>
+                        </tr>
+                        <tr>
+                            <td><code>gemma3:12b</code></td>
+                            <td>8.1 GB</td>
+                            <td>12 GB</td>
+                            <td>⭐⭐⭐⭐⭐</td>
+                            <td>Medio</td>
+                        </tr>
+                        <tr>
+                            <td><code>qwen3:14b</code></td>
+                            <td>9.0 GB</td>
+                            <td>12 GB</td>
+                            <td>⭐⭐⭐⭐⭐</td>
+                            <td>Medio</td>
+                        </tr>
+                        <tr>
+                            <td><code>llama3.3:70b</code></td>
+                            <td>43 GB</td>
+                            <td>48 GB</td>
+                            <td>⭐⭐⭐⭐⭐+</td>
+                            <td>Lento</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>Para descargar cualquiera de ellos:</p>
+                <pre>ollama pull mistral
+ollama pull gemma3:12b
+ollama pull qwen3:14b</pre>
+
+                <h2><span class="step-number">3</span> Entender los tamaños de los modelos</h2>
+                <p>Los modelos se miden en <strong>parámetros</strong> (normalmente miles de millones, "B"). Más parámetros = mayor calidad, pero más recursos:</p>
+                <ul>
+                    <li><strong>1B – 3B:</strong> Muy ligeros. Funcionan en casi cualquier equipo. Buenos para pruebas rápidas, pero el feedback puede ser superficial.</li>
+                    <li><strong>7B – 8B:</strong> Equilibrio ideal. Feedback de buena calidad en portátiles con 8–16 GB de RAM. <em>Recomendado para empezar.</em></li>
+                    <li><strong>12B – 14B:</strong> Excelente calidad. Necesitan 12+ GB de RAM. Ideal si tienes un equipo potente.</li>
+                    <li><strong>30B – 70B:</strong> Calidad profesional, casi comparable a GPT-4. Requieren mucha RAM (32–48 GB) o GPU dedicada.</li>
+                </ul>
+                <div class="warn-box">
+                    <strong>⚠️ Importante:</strong> El modelo debe caber en la RAM de tu equipo. Si tu portátil tiene 8 GB de RAM, usa modelos de hasta 7B–8B. Si tienes GPU (NVIDIA), Ollama la usará automáticamente.
+                </div>
+
+                <h2><span class="step-number">4</span> Arrancar el servidor de Ollama</h2>
+                <p>Ollama necesita estar ejecutándose para que esta aplicación funcione. En la mayoría de instalaciones, se inicia automáticamente. Si no:</p>
+                <pre>ollama serve</pre>
+                <p>Déjalo corriendo en segundo plano (no cierres esa terminal). El servidor escucha en <code>http://localhost:11434</code>.</p>
+
+                <h2><span class="step-number">5</span> Comprobar que funciona</h2>
+                <p>Puedes verificar que Ollama funciona de dos formas:</p>
+                <h3>Desde la terminal</h3>
+                <pre>ollama list</pre>
+                <p>Debería mostrar los modelos que has descargado.</p>
+                <pre>ollama run llama3.2 "Hola, ¿estás funcionando?"</pre>
+                <p>Si responde, todo está listo.</p>
+
+                <h3>Desde esta aplicación</h3>
+                <ol>
+                    <li>En el panel lateral izquierdo, verifica que la URL sea <code>http://localhost:11434</code></li>
+                    <li>Pulsa <strong>"🔄 Comprobar conexión"</strong></li>
+                    <li>Si aparece <span style="color: var(--accent-green)">🟢 Conectado</span> y se listan tus modelos, ¡todo funciona!</li>
+                </ol>
+                <div class="tip-box">
+                    <strong>💡 Si no conecta:</strong> Asegúrate de que <code>ollama serve</code> está ejecutándose. Si abres el HTML como fichero <code>file:///</code>, puede haber problemas CORS. Sirve la página con <code>python -m http.server 8765</code> y accede desde <code>http://localhost:8765</code>.
+                </div>
+
+                <h2>🎓 Flujo de trabajo recomendado</h2>
+                <ol>
+                    <li>Descarga un modelo de 7B–8B para empezar (<code>ollama pull llama3.1:8b</code>)</li>
+                    <li>Escribe tu <strong>prompt de corrección</strong> describiendo qué debe evaluar el modelo</li>
+                    <li>Sube tu <strong>rúbrica</strong> con los criterios de evaluación</li>
+                    <li>Sube las <strong>entregas</strong> de los estudiantes (ficheros .txt)</li>
+                    <li>Pulsa <strong>"Iniciar Evaluación"</strong> y deja que el modelo trabaje</li>
+                    <li><strong>Revisa siempre</strong> el feedback generado antes de enviarlo. La IA es un borrador, tú decides.</li>
+                </ol>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══ GUIDE MODAL ═══ -->
+    <div class="help-overlay" id="guideOverlay">
+        <div class="help-container" style="max-width: 800px;">
+            <div class="help-header">
+                <h3>📘 Guion de trabajo - IA Gen Educación</h3>
+                <button class="modal-close" id="guideClose" title="Cerrar">&times;</button>
+            </div>
+            <div class="help-body">
+
+                <h2><span class="step-number">0</span> Paso 0</h2>
+                <p>Comprueba que dispones de cualquier de estas herramientas:</p>
+                <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 1em;">
+                    <div class="card" style="flex:1; min-width: 250px; background: var(--bg-elevated); padding: 15px; border-radius: var(--radius-md);">
+                        <h4 style="margin-top: 0;">☁️ Opción cloud:</h4>
+                        <ul style="margin-bottom: 0;">
+                            <li>GPT (ChatGPT)</li>
+                            <li>Gems (Gemini)</li>
+                            <li>Espacios (Perplexity)</li>
+                            <li>Projects (Claude)</li>
+                        </ul>
+                    </div>
+                    <div class="card" style="flex:1; min-width: 250px; background: var(--bg-elevated); padding: 15px; border-radius: var(--radius-md);">
+                        <h4 style="margin-top: 0;">💻 Opción local:</h4>
+                        <ul style="margin-bottom: 0;">
+                            <li>Instalar Ollama (visita <code>ollama.com</code>)</li>
+                            <li>Elige Sistema Operativo</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h2><span class="step-number">1</span> Paso 1</h2>
+                <p>Elije un modelo de lenguaje:</p>
+                <ul>
+                    <li><strong>Opción cloud:</strong></li>
+                    <ul>
+                        <li>GPT GPT 5.4</li>
+                        <li>Gems (Gemini 3.1 pro o 3.1 Flash)</li>
+                        <li>Espacios (Perplexity GPT 5.4, Gemini 3.1 pro, Sonnet 4.6, Nemotrom 3, Kimi2.6)</li>
+                        <li>Projects (Claude Opus 4.6)</li>
+                    </ul>
+                    <li style="margin-top:0.5em"><strong>Opción local:</strong></li>
+                    <ul>
+                        <li>Instalar Ollama (qwen3.5, nemotron-3-nano, gpt-oss)</li>
+                    </ul>
+                </ul>
+
+                <h2><span class="step-number">2</span> Paso 2:</h2>
+                <ul>
+                    <li>Identifica las entregas de tus estudiantes, para este taller asumiremos que dichas entregas son ficheros de textos (txt).</li>
+                    <li>Identifica la rúbrica de tu actividad a evaluar. Si tienes dudas con la rúbrica, pide a tu IA favorita que dada una rúbrica de evaluación, te de una rúbrica en forma de prompt.</li>
+                </ul>
+                <div class="tip-box">
+                    <strong>💡 Ejemplo de prompt para generar el prompt de la rúbrica:</strong><br>
+                    <code style="display:block; margin-top: 10px; white-space: normal; line-height: 1.5;">"Genera un prompt bien estructurado a partir de la rúbrica que hay en la imagen. Organiza bien el prompt para usarlo en diferentes herramientas de IA.<br>No quiero explicaciones, ni metacomentarios, genera el prompt final para copiar y usar. No utilices formato tabla, utiliza markdown sin más, simplifica el prompt y hazlo muy concreto, claro y fácil de seguir."</code>
+                </div>
+
+                <h2><span class="step-number">3</span> Paso 3:</h2>
+                <p>Genera instrucciones a partir del enunciado:</p>
+                <pre>"Genera un "prompt de instrucciones" bien estructurado a partir del enunciado de la actividad, que complemente bien la rúbrica previamente creada. 
+Organiza bien el prompt para usarlo en diferentes herramientas de IA.
+No quiero explicaciones, ni metacomentarios, genera el prompt final para copiar y usar. No utilices formato tabla, utiliza markdown sin más, simplifica el prompt y hazlo muy concreto, claro y fácil de seguir."</pre>
+
+                <h2><span class="step-number">4</span> Paso 4:</h2>
+                <p>A partir de un texto escrito y redactado únicamente por ti (ojalá mínimo 4 párrafos bien densos), genera instrucciones de estilo de redacción que imiten tu forma de escribir y transmitir las ideas. Por ejemplo:</p>
+                <pre>"
+Actúa como un analista experto en estilometría y redacción técnica. Tu objetivo es analizar el texto que te proporcionaré a continuación para extraer un "Manual de Estilo" personalizado que permita replicar mi voz, tono y estructura argumentativa en futuras interacciones.
+Tarea de Análisis
+Analiza el texto adjunto y detalla los siguientes componentes de mi estilo:
+- Tono y Registro: Define el nivel de formalidad, la calidez (o neutralidad) y la intención comunicativa predominante.
+- Estructura y Sintaxis: Identifica cómo construyo las frases (longitud media, uso de conectores, voz activa vs. pasiva) y cómo organizo las ideas (uso de párrafos, jerarquía de información, encabezados).
+- Vocabulario y Recursos: Observa la riqueza léxica, el uso de terminología técnica, la presencia de metáforas o analogías, y el manejo de los signos de puntuación para dar ritmo.
+- Propósito y Claridad: Identifica el método que utilizo para priorizar información: ¿voy directo al grano?, ¿prefiero el contexto previo?, ¿uso listas para facilitar la lectura?
+
+Formato de Salida
+Genera una "Guía de Estilo: Marlon Cárdenas Bonett" que contenga:
+- Directrices de redacción: Un conjunto de normas claras que una IA debería seguir para escribir exactamente como yo.
+- Patrones de estructura: Reglas de formato (uso de negritas, bullet points, bloques de texto) que caracterizan mis escritos.
+- Claves de tono: Instrucciones sobre cómo equilibrar el rigor académico/profesional con la claridad pedagógica.
+- Ejemplo de síntesis: Un breve párrafo sobre un tema neutro (ej. la importancia de la IA en la educación) redactado siguiendo estrictamente las reglas que acabas de deducir de mi texto.
+"</pre>
+
+                <p>Hasta este punto, has generado herramientas para apoyarte en la revisión de herramientas puntuales.<br>
+                En este punto reflexiona sobre el proceso y determina hasta qué punto tiene sentido que la IA te ayude:</p>
+                <ul>
+                    <li>Que se centre más en el formato</li>
+                    <li>Que se centre más en el punto de vista del estudiante</li>
+                    <li>Que se centre en el estilo de redacción</li>
+                    <li>Que reconozca competencias específicas</li>
+                    <li>¿Todas las anteriores?</li>
+                </ul>
+
+                <h2><span class="step-number">4</span> Paso 4:</h2>
+                <p>Ahora imaginemos que pasamos a una segunda iteración de la evaluación, o que vuestro proceso de formación continua se complementa con otros recursos como, por ejemplo, tests en clases, ensayos, opiniones, talleres, etc.</p>
+                <p>En este punto puede pensar en un segundo GEM que te permita subir todo este material adicional para que la evaluación ya no sea de resultados específicos sino de evaluación integral teniendo en cuenta aspectos de competencias, objetivos de la asignatura, resultados de aprendizaje, etc.</p>
+                <p>En este caso, el GEM podría tener la siguiente instrucción:</p>
+                <pre>"
+Actúa como un experto en Evaluación Educativa por Competencias y Analítica de Aprendizaje. Tu objetivo es realizar una evaluación integral y sumativa de los estudiantes, analizando una multiplicidad de fuentes (ejercicios prácticos, ensayos, participación, resultados de tests, talleres y opinión crítica).
+Objetivo de la Evaluación
+Evaluar el progreso del estudiante no solo por sus entregables finales, sino por el desarrollo de competencias transversales y específicas, alineadas con los objetivos de la asignatura y los resultados de aprendizaje esperados.
+Metodología de Análisis
+Debes procesar el material aportado bajo estos tres ejes de coherencia educativa:
+- Coherencia y Alineación Constructiva: Verifica que los resultados de los tests y ejercicios prácticos sean consistentes con la argumentación teórica expuesta en ensayos y opiniones. ¿Demuestra el estudiante una integración real del conocimiento?
+- Evaluación de Competencias (Taxonomía de Bloom): Analiza si el estudiante ha pasado de la comprensión/aplicación (ejercicios técnicos) al análisis/evaluación/creación (ensayos y modelos críticos).
+- Trayectoria de Aprendizaje (Learning Analytics): Detecta patrones de mejora o estancamiento entre el inicio y el final de las actividades. Valora la capacidad de autocrítica manifestada en las reflexiones y la calidad de la participación en talleres.
+
+Instrucciones de Procesamiento
+Para cada estudiante o grupo, genera un informe que incluya:
+- Perfil Competencial: Evalúa el nivel de dominio en:
+- Competencia técnica: Calidad y precisión en el uso de herramientas (ej. MongoDB, Neo4J).
+- Competencia analítica: Capacidad de resolución de problemas complejos y justificación de decisiones.
+- Competencia crítica: Calidad del pensamiento propio en ensayos y opiniones.
+- Mapa de Coherencia: Identifica discrepancias (ej. excelentes resultados técnicos pero falta de capacidad de síntesis argumentativa o viceversa).
+- Feedback "Feedforward": No solo corrijas el error, ofrece una ruta de mejora basada en la literatura pedagógica (ej. técnicas de andamiaje, metacognición).
+- Puntuación Integral: Una nota ponderada que refleje no solo la suma de criterios, sino el grado de adquisición de las competencias declaradas en el programa.
+
+Formato de Salida
+- Resumen ejecutivo: Notas cuantitativas desglosadas por competencia.
+- Análisis cualitativo: Argumentación sobre la evolución del estudiante.
+- Recomendaciones de mejora: Acciones concretas para fortalecer las áreas débiles detectadas.
+"</pre>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══ TOAST CONTAINER ═══ -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ═══════════════════════════════════════════
+         JAVASCRIPT
+         ═══════════════════════════════════════════ -->
+    <script>
+    (() => {
+        'use strict';
+
+        // ─── DOM REFS ───
+        const $ = id => document.getElementById(id);
+
+        const DOM = {
+            sidebar: $('sidebar'),
+            sidebarToggle: $('sidebarToggle'),
+            ollamaUrl: $('ollamaUrl'),
+            btnTestConnection: $('btnTestConnection'),
+            connectionStatus: $('connectionStatus'),
+            connectionText: $('connectionText'),
+            modelSelect: $('modelSelect'),
+            temperature: $('temperature'),
+            temperatureValue: $('temperatureValue'),
+            topP: $('topP'),
+            topPValue: $('topPValue'),
+            maxTokens: $('maxTokens'),
+            systemPrompt: $('systemPrompt'),
+            btnHelp: $('btnHelp'),
+            btnGuide: $('btnGuide'),
+            helpOverlay: $('helpOverlay'),
+            helpClose: $('helpClose'),
+            guideOverlay: $('guideOverlay'),
+            guideClose: $('guideClose'),
+            promptText: $('promptText'),
+            rubricText: $('rubricText'),
+            rubricFile: $('rubricFile'),
+            rubricFileName: $('rubricFileName'),
+            btnUploadRubric: $('btnUploadRubric'),
+            extrasFiles: $('extrasFiles'),
+            extrasDropZone: $('extrasDropZone'),
+            extrasChips: $('extrasChips'),
+            submissionsFiles: $('submissionsFiles'),
+            submissionsDropZone: $('submissionsDropZone'),
+            submissionsChips: $('submissionsChips'),
+            modeFiles: $('modeFiles'),
+            modeFolder: $('modeFolder'),
+            btnStart: $('btnStart'),
+            btnStop: $('btnStop'),
+            btnExport: $('btnExport'),
+            btnClearResults: $('btnClearResults'),
+            progressContainer: $('progressContainer'),
+            progressLabel: $('progressLabel'),
+            progressCount: $('progressCount'),
+            progressFill: $('progressFill'),
+            emptyState: $('emptyState'),
+            resultsList: $('resultsList'),
+            toastContainer: $('toastContainer')
+        };
+
+        // ─── STATE ───
+        const state = {
+            connected: false,
+            models: [],
+            extraFiles: [],        // {name, content}
+            submissions: [],       // {name, content}
+            results: [],           // {name, original, feedback, status, model, timestamp}
+            processing: false,
+            abortController: null
+        };
+
+        // ─── TOAST NOTIFICATIONS ───
+        function toast(message, type = 'info') {
+            const el = document.createElement('div');
+            el.className = `toast ${type}`;
+            el.textContent = message;
+            DOM.toastContainer.appendChild(el);
+            setTimeout(() => el.remove(), 4000);
+        }
+
+        // ─── MODAL EDITOR ───
+        const modalOverlay = $('modalOverlay');
+        const modalTextarea = $('modalTextarea');
+        const modalTitle = $('modalTitle');
+        const modalCharCount = $('modalCharCount');
+        let modalTarget = null; // which field is being edited
+
+        const MODAL_CONFIG = {
+            prompt: {
+                title: '📋 Editar Prompt de Corrección',
+                textarea: () => DOM.promptText,
+                preview: () => $('promptPreview'),
+                counter: () => $('promptCount'),
+                placeholder: 'Escribe aquí las instrucciones principales para la corrección.\n\nPor ejemplo:\nEres un asistente de corrección para la asignatura de Introducción a la Economía...\n\nPara cada entregable:\n1. Aplica la rúbrica proporcionada\n2. Cita evidencia textual\n3. Sugiere mejoras concretas\n4. Marca con [VERIFICAR] datos dudosos',
+                emptyText: 'Sin definir — haz clic para escribir las instrucciones de corrección'
+            },
+            rubric: {
+                title: '📐 Editar Rúbrica',
+                textarea: () => DOM.rubricText,
+                preview: () => $('rubricPreview'),
+                counter: () => $('rubricCount'),
+                placeholder: 'Pega aquí tu rúbrica.\n\nCRITERIO 1 · Nombre del criterio\n  A: Descripción del nivel excelente\n  B: Descripción del nivel aceptable\n  C: Descripción del nivel insuficiente\n\nCRITERIO 2 · ...\n  A: ...\n  B: ...\n  C: ...',
+                emptyText: 'Sin definir — haz clic para escribir o editar la rúbrica'
+            },
+            systemPrompt: {
+                title: '⚙️ Editar System Prompt',
+                textarea: () => DOM.systemPrompt,
+                preview: () => $('systemPromptPreview'),
+                counter: () => $('systemPromptCount'),
+                placeholder: 'Instrucciones de sistema adicionales para el modelo.\n\nEjemplo:\nResponde siempre en español. Sé directo y formativo. Usa segunda persona del singular (tú).',
+                emptyText: 'Sin definir — clic para editar'
+            }
+        };
+
+        function openModal(target) {
+            const cfg = MODAL_CONFIG[target];
+            if (!cfg) return;
+            modalTarget = target;
+            modalTitle.textContent = cfg.title;
+            modalTextarea.value = cfg.textarea().value;
+            modalTextarea.placeholder = cfg.placeholder;
+            updateModalCharCount();
+            modalOverlay.classList.add('open');
+            // Focus textarea with a small delay for the animation
+            setTimeout(() => modalTextarea.focus(), 150);
+        }
+        // expose globally for onclick handlers
+        window.openModal = openModal;
+
+        function closeModal() {
+            modalOverlay.classList.remove('open');
+            modalTarget = null;
+        }
+
+        function saveModal() {
+            if (!modalTarget) return;
+            const cfg = MODAL_CONFIG[modalTarget];
+            const value = modalTextarea.value;
+            cfg.textarea().value = value;
+            updatePreview(modalTarget);
+            closeModal();
+            updateStartButton();
+            toast('Texto guardado', 'success');
+        }
+
+        function updatePreview(target) {
+            const cfg = MODAL_CONFIG[target];
+            if (!cfg) return;
+            const value = cfg.textarea().value.trim();
+            const preview = cfg.preview();
+            const counter = cfg.counter();
+            if (value) {
+                preview.textContent = value;
+                preview.classList.remove('empty');
+                if (counter) counter.textContent = `${value.length} car.`;
+            } else {
+                preview.textContent = cfg.emptyText;
+                preview.classList.add('empty');
+                if (counter) counter.textContent = '';
+            }
+        }
+
+        function updateModalCharCount() {
+            const len = modalTextarea.value.length;
+            modalCharCount.textContent = `${len} caracter${len !== 1 ? 'es' : ''}`;
+        }
+
+        modalTextarea.addEventListener('input', updateModalCharCount);
+        $('modalClose').addEventListener('click', closeModal);
+        $('modalCancel').addEventListener('click', closeModal);
+        $('modalSave').addEventListener('click', saveModal);
+
+        // Close on overlay click (outside modal)
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) closeModal();
+        });
+
+        // Close on Escape, save on Ctrl+Enter
+        document.addEventListener('keydown', (e) => {
+            if (!modalOverlay.classList.contains('open')) return;
+            if (e.key === 'Escape') closeModal();
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') saveModal();
+        });
+
+        // ─── HELP AND GUIDE MODALS ───
+        const helpOverlay = $('helpOverlay');
+        $('btnHelp').addEventListener('click', () => {
+            helpOverlay.classList.add('open');
+        });
+        $('helpClose').addEventListener('click', () => {
+            helpOverlay.classList.remove('open');
+        });
+        helpOverlay.addEventListener('click', (e) => {
+            if (e.target === helpOverlay) helpOverlay.classList.remove('open');
+        });
+
+        const guideOverlay = $('guideOverlay');
+        $('btnGuide').addEventListener('click', () => {
+            guideOverlay.classList.add('open');
+        });
+        $('guideClose').addEventListener('click', () => {
+            guideOverlay.classList.remove('open');
+        });
+        guideOverlay.addEventListener('click', (e) => {
+            if (e.target === guideOverlay) guideOverlay.classList.remove('open');
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (helpOverlay.classList.contains('open')) helpOverlay.classList.remove('open');
+                if (guideOverlay.classList.contains('open')) guideOverlay.classList.remove('open');
+            }
+        });
+
+        // ─── SIDEBAR TOGGLE ───
+        DOM.sidebarToggle.addEventListener('click', () => {
+            DOM.sidebar.classList.toggle('collapsed');
+        });
+
+        // ─── SLIDERS ───
+        DOM.temperature.addEventListener('input', () => {
+            DOM.temperatureValue.textContent = DOM.temperature.value;
+        });
+        DOM.topP.addEventListener('input', () => {
+            DOM.topPValue.textContent = DOM.topP.value;
+        });
+
+        // ─── OLLAMA CLIENT ───
+        function getBaseUrl() {
+            return DOM.ollamaUrl.value.replace(/\/+$/, '');
+        }
+
+        async function testConnection() {
+            const status = DOM.connectionStatus;
+            const text = DOM.connectionText;
+            status.className = 'connection-status checking';
+            status.querySelector('.status-dot').className = 'status-dot pulse';
+            text.textContent = 'Comprobando...';
+
+            try {
+                const res = await fetch(getBaseUrl() + '/api/tags', {
+                    method: 'GET',
+                    signal: AbortSignal.timeout(5000)
+                });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
+                state.models = (data.models || []).map(m => m.name || m.model);
+                state.connected = true;
+
+                status.className = 'connection-status connected';
+                status.querySelector('.status-dot').className = 'status-dot';
+                text.textContent = `Conectado — ${state.models.length} modelo(s)`;
+
+                // Populate model select
+                DOM.modelSelect.innerHTML = '';
+                DOM.modelSelect.disabled = false;
+                state.models.forEach(m => {
+                    const opt = document.createElement('option');
+                    opt.value = m;
+                    opt.textContent = m;
+                    DOM.modelSelect.appendChild(opt);
+                });
+
+                updateStartButton();
+                toast(`Conectado a Ollama: ${state.models.length} modelo(s) disponibles`, 'success');
+            } catch (err) {
+                state.connected = false;
+                state.models = [];
+                status.className = 'connection-status disconnected';
+                status.querySelector('.status-dot').className = 'status-dot';
+                text.textContent = 'No conectado';
+                DOM.modelSelect.innerHTML = '<option value="">— No disponible —</option>';
+                DOM.modelSelect.disabled = true;
+                updateStartButton();
+                toast('No se pudo conectar a Ollama. ¿Está ejecutándose?', 'error');
+            }
+        }
+
+        DOM.btnTestConnection.addEventListener('click', testConnection);
+
+        // Auto-test on load
+        setTimeout(testConnection, 500);
+
+        // ─── FILE READING HELPERS ───
+        function readFileAsText(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = () => reject(new Error(`Error leyendo ${file.name}`));
+                reader.readAsText(file, 'utf-8');
+            });
+        }
+
+        function createChip(name, onRemove) {
+            const chip = document.createElement('span');
+            chip.className = 'file-chip';
+            chip.innerHTML = `
+                <span class="chip-icon">📄</span>
+                <span>${escapeHtml(name)}</span>
+                <button class="chip-remove" title="Eliminar">&times;</button>
+            `;
+            chip.querySelector('.chip-remove').addEventListener('click', onRemove);
+            return chip;
+        }
+
+        function escapeHtml(text) {
+            const d = document.createElement('div');
+            d.textContent = text;
+            return d.innerHTML;
+        }
+
+        // ─── RUBRIC FILE ───
+        DOM.btnUploadRubric.addEventListener('click', () => DOM.rubricFile.click());
+        DOM.rubricFile.addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            try {
+                const content = await readFileAsText(file);
+                DOM.rubricText.value = content;
+                DOM.rubricFileName.textContent = file.name;
+                updatePreview('rubric');
+                toast(`Rúbrica cargada: ${file.name}`, 'success');
+            } catch (err) {
+                toast(`Error al leer rúbrica: ${err.message}`, 'error');
+            }
+            updateStartButton();
+        });
+
+        // ─── EXTRA FILES ───
+        function renderExtrasChips() {
+            DOM.extrasChips.innerHTML = '';
+            state.extraFiles.forEach((f, i) => {
+                const chip = createChip(f.name, () => {
+                    state.extraFiles.splice(i, 1);
+                    renderExtrasChips();
+                });
+                DOM.extrasChips.appendChild(chip);
+            });
+        }
+
+        async function addExtrasFiles(files) {
+            for (const file of files) {
+                if (state.extraFiles.some(f => f.name === file.name)) continue;
+                try {
+                    const content = await readFileAsText(file);
+                    state.extraFiles.push({ name: file.name, content });
+                } catch (err) {
+                    toast(`Error leyendo ${file.name}`, 'error');
+                }
+            }
+            renderExtrasChips();
+            toast(`${state.extraFiles.length} documento(s) complementarios cargados`, 'info');
+        }
+
+        DOM.extrasFiles.addEventListener('change', (e) => addExtrasFiles(e.target.files));
+
+        // Drag & drop for extras
+        setupDragDrop(DOM.extrasDropZone, (files) => addExtrasFiles(files));
+
+        // ─── SUBMISSIONS ───
+        function renderSubmissionsChips() {
+            DOM.submissionsChips.innerHTML = '';
+            const maxToShow = 15;
+            const toShow = state.submissions.slice(0, maxToShow);
+            
+            toShow.forEach((f, i) => {
+                const chip = createChip(f.name, () => {
+                    state.submissions.splice(i, 1);
+                    renderSubmissionsChips();
+                    updateStartButton();
+                });
+                DOM.submissionsChips.appendChild(chip);
+            });
+            
+            if (state.submissions.length > maxToShow) {
+                const extraCount = state.submissions.length - maxToShow;
+                const extra = document.createElement('span');
+                extra.className = 'file-chip';
+                extra.style.background = 'var(--bg-elevated)';
+                extra.style.borderStyle = 'dashed';
+                extra.innerHTML = `
+                    <span class="chip-icon">📁</span>
+                    <span>...y ${extraCount} ficheros más</span>
+                    <button class="chip-remove" title="Eliminar el resto">&times;</button>
+                `;
+                extra.querySelector('.chip-remove').addEventListener('click', () => {
+                    state.submissions.splice(maxToShow);
+                    renderSubmissionsChips();
+                    updateStartButton();
+                });
+                DOM.submissionsChips.appendChild(extra);
+            }
+        }
+
+        async function addSubmissions(files) {
+            let addedCount = 0;
+            for (const file of files) {
+                if (!file.name.match(/\.(txt|md|text|csv)$/i)) continue;
+                
+                const name = file.webkitRelativePath || file.name;
+                if (state.submissions.some(f => f.name === name)) continue;
+                
+                state.submissions.push({ name: name, file: file, content: null });
+                addedCount++;
+            }
+            if (addedCount > 0) {
+                renderSubmissionsChips();
+                updateStartButton();
+                toast(`${addedCount} entrega(s) lista(s) para procesar`, 'success');
+            } else if (files.length > 0) {
+                toast('No se encontraron ficheros de texto válidos (.txt, .md, .csv).', 'error');
+            }
+        }
+
+        DOM.submissionsFiles.addEventListener('change', (e) => addSubmissions(e.target.files));
+        setupDragDrop(DOM.submissionsDropZone, (files) => addSubmissions(files));
+
+        // Upload mode toggle (files vs folder)
+        DOM.modeFiles.addEventListener('click', () => {
+            DOM.modeFiles.classList.add('active');
+            DOM.modeFolder.classList.remove('active');
+            DOM.submissionsFiles.removeAttribute('webkitdirectory');
+            DOM.submissionsFiles.setAttribute('multiple', '');
+        });
+
+        DOM.modeFolder.addEventListener('click', () => {
+            DOM.modeFolder.classList.add('active');
+            DOM.modeFiles.classList.remove('active');
+            DOM.submissionsFiles.setAttribute('webkitdirectory', '');
+            DOM.submissionsFiles.setAttribute('multiple', '');
+        });
+
+        // ─── DRAG & DROP HELPER ───
+        function setupDragDrop(zone, onDrop) {
+            ['dragenter', 'dragover'].forEach(evt => {
+                zone.addEventListener(evt, (e) => {
+                    e.preventDefault();
+                    zone.classList.add('dragover');
+                });
+            });
+            ['dragleave', 'drop'].forEach(evt => {
+                zone.addEventListener(evt, (e) => {
+                    e.preventDefault();
+                    zone.classList.remove('dragover');
+                });
+            });
+            zone.addEventListener('drop', (e) => {
+                const files = Array.from(e.dataTransfer.files).filter(f =>
+                    f.name.endsWith('.txt') || f.name.endsWith('.md') || f.name.endsWith('.text')
+                );
+                if (files.length) onDrop(files);
+            });
+        }
+
+        // ─── UPDATE START BUTTON ───
+        function updateStartButton() {
+            const canStart = state.connected
+                && state.submissions.length > 0
+                && DOM.promptText.value.trim().length > 0
+                && !state.processing;
+            DOM.btnStart.disabled = !canStart;
+        }
+
+        DOM.promptText.addEventListener('input', updateStartButton);
+        DOM.rubricText.addEventListener('input', updateStartButton);
+
+        // ─── MARKDOWN RENDERER (lightweight) ───
+        function renderMarkdown(text) {
+            if (!text) return '';
+            let html = escapeHtml(text);
+
+            // Headers
+            html = html.replace(/^######\s+(.+)$/gm, '<h6>$1</h6>');
+            html = html.replace(/^#####\s+(.+)$/gm, '<h5>$1</h5>');
+            html = html.replace(/^####\s+(.+)$/gm, '<h4>$1</h4>');
+            html = html.replace(/^###\s+(.+)$/gm, '<h3>$1</h3>');
+            html = html.replace(/^##\s+(.+)$/gm, '<h2>$1</h2>');
+            html = html.replace(/^#\s+(.+)$/gm, '<h1>$1</h1>');
+
+            // Bold & italic
+            html = html.replace(/\*\*\*(.+?)\*\*\*/g, '<strong><em>$1</em></strong>');
+            html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+            html = html.replace(/\*(.+?)\*/g, '<em>$1</em>');
+
+            // Inline code
+            html = html.replace(/`([^`]+)`/g, '<code>$1</code>');
+
+            // Blockquotes
+            html = html.replace(/^&gt;\s+(.+)$/gm, '<blockquote>$1</blockquote>');
+
+            // Horizontal rules
+            html = html.replace(/^---+$/gm, '<hr>');
+            html = html.replace(/^\*\*\*+$/gm, '<hr>');
+
+            // Tables
+            html = renderTables(html);
+
+            // Unordered lists
+            html = html.replace(/^[\-\*]\s+(.+)$/gm, '<li>$1</li>');
+            html = html.replace(/((?:<li>.*<\/li>\n?)+)/g, '<ul>$1</ul>');
+
+            // Ordered lists
+            html = html.replace(/^\d+\.\s+(.+)$/gm, '<li>$1</li>');
+
+            // Paragraphs
+            html = html.replace(/\n\n+/g, '</p><p>');
+            html = '<p>' + html + '</p>';
+            html = html.replace(/<p>\s*<(h[1-6]|ul|ol|blockquote|hr|table)/g, '<$1');
+            html = html.replace(/<\/(h[1-6]|ul|ol|blockquote|table)>\s*<\/p>/g, '</$1>');
+            html = html.replace(/<p>\s*<hr\s*\/?>\s*<\/p>/g, '<hr>');
+            html = html.replace(/<p>\s*<\/p>/g, '');
+
+            return html;
+        }
+
+        function renderTables(html) {
+            const lines = html.split('\n');
+            const result = [];
+            let i = 0;
+            while (i < lines.length) {
+                // Detect table: line with |, followed by separator line with |---
+                if (lines[i].includes('|') && i + 1 < lines.length && /^\|?\s*[-:]+[-|:\s]+$/.test(lines[i + 1])) {
+                    const tableLines = [];
+                    tableLines.push(lines[i]);
+                    let j = i + 1;
+                    while (j < lines.length && lines[j].includes('|')) {
+                        tableLines.push(lines[j]);
+                        j++;
+                    }
+                    result.push(buildTable(tableLines));
+                    i = j;
+                } else {
+                    result.push(lines[i]);
+                    i++;
+                }
+            }
+            return result.join('\n');
+        }
+
+        function buildTable(lines) {
+            if (lines.length < 2) return lines.join('\n');
+            const parseCells = line => line.replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+            const headers = parseCells(lines[0]);
+            // skip separator line[1]
+            let html = '<table><thead><tr>';
+            headers.forEach(h => html += `<th>${h}</th>`);
+            html += '</tr></thead><tbody>';
+            for (let r = 2; r < lines.length; r++) {
+                const cells = parseCells(lines[r]);
+                if (cells.length === 1 && cells[0] === '') continue;
+                html += '<tr>';
+                cells.forEach(c => html += `<td>${c}</td>`);
+                html += '</tr>';
+            }
+            html += '</tbody></table>';
+            return html;
+        }
+
+        // ─── BUILD FULL PROMPT ───
+        function buildPrompt(submission) {
+            let prompt = DOM.promptText.value.trim();
+
+            const rubric = DOM.rubricText.value.trim();
+            if (rubric) {
+                prompt += '\n\n─── RÚBRICA ───\n' + rubric;
+            }
+
+            if (state.extraFiles.length > 0) {
+                prompt += '\n\n─── MATERIAL COMPLEMENTARIO ───';
+                state.extraFiles.forEach(f => {
+                    prompt += `\n\n[Archivo: ${f.name}]\n${f.content}`;
+                });
+            }
+
+            prompt += `\n\n─── ENTREGA DEL ESTUDIANTE ───\nArchivo: ${submission.name}\n\n${submission.content}`;
+
+            return prompt;
+        }
+
+        // ─── GENERATE WITH STREAMING ───
+        async function generateFeedback(submission, resultIndex) {
+            const model = DOM.modelSelect.value;
+            const prompt = buildPrompt(submission);
+            const systemPrompt = DOM.systemPrompt.value.trim();
+
+            const body = {
+                model: model,
+                prompt: prompt,
+                stream: true,
+                options: {
+                    temperature: parseFloat(DOM.temperature.value),
+                    top_p: parseFloat(DOM.topP.value),
+                    num_predict: parseInt(DOM.maxTokens.value)
+                }
+            };
+
+            if (systemPrompt) {
+                body.system = systemPrompt;
+            }
+
+            state.abortController = new AbortController();
+
+            const res = await fetch(getBaseUrl() + '/api/generate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(body),
+                signal: state.abortController.signal
+            });
+
+            if (!res.ok) {
+                throw new Error(`Ollama respondió con HTTP ${res.status}`);
+            }
+
+            const reader = res.body.getReader();
+            const decoder = new TextDecoder();
+            let fullResponse = '';
+            let buffer = '';
+
+            while (true) {
+                const { done, value } = await reader.read();
+                if (done) break;
+
+                buffer += decoder.decode(value, { stream: true });
+                const lines = buffer.split('\n');
+                buffer = lines.pop(); // keep incomplete line
+
+                for (const line of lines) {
+                    if (!line.trim()) continue;
+                    try {
+                        const json = JSON.parse(line);
+                        if (json.response) {
+                            fullResponse += json.response;
+                            updateResultFeedback(resultIndex, fullResponse, true);
+                        }
+                        if (json.done) {
+                            updateResultFeedback(resultIndex, fullResponse, false);
+                        }
+                    } catch (e) {
+                        // ignore parse errors on partial lines
+                    }
+                }
+            }
+
+            // Process any remaining buffer
+            if (buffer.trim()) {
+                try {
+                    const json = JSON.parse(buffer);
+                    if (json.response) {
+                        fullResponse += json.response;
+                    }
+                } catch (e) { /* ignore */ }
+            }
+
+            return fullResponse;
+        }
+
+        // ─── RESULT RENDERING ───
+        function createResultItem(submission, index) {
+            const originalContent = submission.content ? escapeHtml(submission.content) : '⏳ Leyendo fichero...';
+            const item = document.createElement('div');
+            item.className = 'result-item';
+            item.id = `result-${index}`;
+            item.innerHTML = `
+                <div class="result-header" onclick="this.parentElement.classList.toggle('expanded')">
+                    <div class="result-header-left">
+                        <span class="result-status" id="result-status-${index}">⏳</span>
+                        <span class="result-filename">${escapeHtml(submission.name)}</span>
+                        <span class="result-meta" id="result-meta-${index}">Pendiente</span>
+                    </div>
+                    <span class="result-toggle">▼</span>
+                </div>
+                <div class="result-body">
+                    <div class="result-content">
+                        <div class="result-tabs">
+                            <button class="result-tab active" onclick="switchTab(${index}, 'feedback')">💬 Feedback</button>
+                            <button class="result-tab" onclick="switchTab(${index}, 'original')">📄 Original</button>
+                            <div style="flex-grow: 1;"></div>
+                            <button class="btn btn-secondary" style="padding: 0.3rem 0.8rem; font-size: 0.85rem; height: auto; min-width: 0;" onclick="exportSingleResult(${index})" title="Descargar feedback como .md">📥 Descargar MD</button>
+                        </div>
+                        <div class="result-tab-content active" id="result-feedback-${index}">
+                            <div class="feedback-text" id="result-feedback-text-${index}">
+                                <span style="color: var(--text-muted)">Esperando procesamiento...</span>
+                            </div>
+                        </div>
+                        <div class="result-tab-content" id="result-original-${index}">
+                            <div class="original-text" id="original-text-${index}">${originalContent}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            return item;
+        }
+
+        // Expose switchTab globally
+        window.switchTab = function(index, tab) {
+            const feedbackPane = $(`result-feedback-${index}`);
+            const originalPane = $(`result-original-${index}`);
+            const item = $(`result-${index}`);
+            const tabs = item.querySelectorAll('.result-tab');
+
+            feedbackPane.classList.toggle('active', tab === 'feedback');
+            originalPane.classList.toggle('active', tab === 'original');
+            tabs[0].classList.toggle('active', tab === 'feedback');
+            tabs[1].classList.toggle('active', tab === 'original');
+        };
+
+        // Expose exportSingleResult globally
+        window.exportSingleResult = function(index) {
+            const r = state.results[index];
+            if (!r || r.status !== 'done') {
+                toast('El resultado aún no está listo o falló', 'warning');
+                return;
+            }
+            
+            const now = r.timestamp || new Date().toLocaleString('es-ES');
+            let md = `# Feedback Educativo\n\n`;
+            md += `**Fichero:** ${r.name}\n`;
+            md += `**Fecha:** ${now}\n`;
+            md += `**Modelo:** ${r.model}\n\n`;
+            md += `---\n\n`;
+            md += r.feedback + '\n';
+            
+            const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            const cleanName = r.name.replace(/^.*[\\\/]/, '').replace(/\.[^/.]+$/, "");
+            a.download = `feedback_${cleanName}.md`;
+            a.click();
+            URL.revokeObjectURL(url);
+            toast(`Descargando feedback de ${cleanName}`, 'success');
+        };
+
+        function updateResultFeedback(index, text, isStreaming) {
+            const el = $(`result-feedback-text-${index}`);
+            if (!el) return;
+            const rendered = renderMarkdown(text);
+            el.innerHTML = rendered + (isStreaming ? '<span class="streaming-cursor"></span>' : '');
+            el.scrollTop = el.scrollHeight;
+        }
+
+        function setResultStatus(index, status, meta) {
+            const statusEl = $(`result-status-${index}`);
+            const metaEl = $(`result-meta-${index}`);
+            if (statusEl) statusEl.textContent = status;
+            if (metaEl) metaEl.textContent = meta;
+        }
+
+        // ─── MAIN PROCESSING ───
+        async function startEvaluation() {
+            if (state.submissions.length === 0) return;
+
+            state.processing = true;
+            state.results = [];
+            DOM.btnStart.disabled = true;
+            DOM.btnStart.style.display = 'none';
+            DOM.btnStop.disabled = false;
+            DOM.btnStop.style.display = '';
+            DOM.btnExport.disabled = true;
+            DOM.btnClearResults.disabled = true;
+            DOM.emptyState.style.display = 'none';
+            DOM.resultsList.innerHTML = '';
+            DOM.progressContainer.classList.add('visible');
+
+            const total = state.submissions.length;
+            const model = DOM.modelSelect.value;
+
+            // Create all result items
+            state.submissions.forEach((sub, i) => {
+                DOM.resultsList.appendChild(createResultItem(sub, i));
+                state.results.push({
+                    name: sub.name,
+                    original: sub.content || '',
+                    feedback: '',
+                    status: 'pending',
+                    model: model,
+                    timestamp: null
+                });
+            });
+
+            // Expand first item
+            $('result-0')?.classList.add('expanded');
+
+            // Process one by one
+            for (let i = 0; i < total; i++) {
+                if (!state.processing) break;
+
+                setResultStatus(i, '⚡', 'Procesando...');
+                $(`result-${i}`)?.classList.add('expanded');
+                DOM.progressLabel.textContent = `Evaluando: ${state.submissions[i].name}`;
+                DOM.progressCount.textContent = `${i} / ${total}`;
+                DOM.progressFill.style.width = `${(i / total) * 100}%`;
+
+                try {
+                    // Read file on demand if needed
+                    let sub = state.submissions[i];
+                    if (!sub.content && sub.file) {
+                        sub.content = await readFileAsText(sub.file);
+                        state.results[i].original = sub.content;
+                        const origEl = $(`original-text-${i}`);
+                        if (origEl) origEl.innerHTML = escapeHtml(sub.content);
+                    }
+
+                    const feedback = await generateFeedback(sub, i);
+                    state.results[i].feedback = feedback;
+                    state.results[i].status = 'done';
+                    state.results[i].timestamp = new Date().toLocaleString('es-ES');
+                    setResultStatus(i, '✅', `Completado · ${state.results[i].timestamp}`);
+                } catch (err) {
+                    if (err.name === 'AbortError') {
+                        state.results[i].status = 'stopped';
+                        setResultStatus(i, '⏹', 'Detenido por el usuario');
+                        break;
+                    } else {
+                        state.results[i].status = 'error';
+                        state.results[i].feedback = `Error: ${err.message}`;
+                        setResultStatus(i, '❌', `Error: ${err.message}`);
+                        updateResultFeedback(i, `❌ **Error al procesar:** ${err.message}`, false);
+                        toast(`Error en ${state.submissions[i].name}: ${err.message}`, 'error');
+                    }
+                }
+            }
+
+            // Done
+            const completed = state.results.filter(r => r.status === 'done').length;
+            DOM.progressCount.textContent = `${completed} / ${total}`;
+            DOM.progressFill.style.width = '100%';
+            DOM.progressLabel.textContent = state.processing
+                ? `✅ Evaluación completada — ${completed} de ${total} entregas`
+                : `⏹ Evaluación detenida — ${completed} de ${total} entregas`;
+
+            state.processing = false;
+            DOM.btnStart.style.display = '';
+            DOM.btnStart.disabled = false;
+            DOM.btnStop.style.display = 'none';
+            DOM.btnStop.disabled = true;
+            DOM.btnExport.disabled = completed === 0;
+            DOM.btnClearResults.disabled = false;
+
+            if (completed > 0) {
+                toast(`Evaluación finalizada: ${completed}/${total} entregas procesadas`, 'success');
+            }
+        }
+
+        DOM.btnStart.addEventListener('click', startEvaluation);
+
+        DOM.btnStop.addEventListener('click', () => {
+            state.processing = false;
+            if (state.abortController) {
+                state.abortController.abort();
+            }
+            toast('Evaluación detenida por el usuario', 'info');
+        });
+
+        // ─── EXPORT ───
+        DOM.btnExport.addEventListener('click', () => {
+            const completedResults = state.results.filter(r => r.status === 'done');
+            if (completedResults.length === 0) {
+                toast('No hay resultados para exportar', 'error');
+                return;
+            }
+
+            const model = DOM.modelSelect.value;
+            const now = new Date().toLocaleString('es-ES');
+            let md = `# Feedback Educativo — Resultados\n\n`;
+            md += `**Fecha:** ${now}\n`;
+            md += `**Modelo:** ${model}\n`;
+            md += `**Entregas evaluadas:** ${completedResults.length}\n\n`;
+            md += `---\n\n`;
+
+            completedResults.forEach((r, i) => {
+                md += `## ${i + 1}. ${r.name}\n\n`;
+                md += `**Evaluado:** ${r.timestamp} | **Modelo:** ${r.model}\n\n`;
+                md += r.feedback + '\n\n';
+                md += `---\n\n`;
+            });
+
+            const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            const dateStr = new Date().toISOString().slice(0, 10);
+            a.download = `feedback_resultados_${dateStr}.md`;
+            a.click();
+            URL.revokeObjectURL(url);
+            toast('Resultados exportados como Markdown', 'success');
+        });
+
+        // ─── CLEAR RESULTS ───
+        DOM.btnClearResults.addEventListener('click', () => {
+            state.results = [];
+            DOM.resultsList.innerHTML = '';
+            DOM.emptyState.style.display = '';
+            DOM.progressContainer.classList.remove('visible');
+            DOM.btnExport.disabled = true;
+            DOM.btnClearResults.disabled = true;
+            updateStartButton();
+            toast('Resultados limpiados', 'info');
+        });
+
+        // ─── INITIAL STATE ───
+        updateStartButton();
+        // Initialize all previews
+        ['prompt', 'rubric', 'systemPrompt'].forEach(updatePreview);
+
+    })();
+    </script>
+</body>
+</html>

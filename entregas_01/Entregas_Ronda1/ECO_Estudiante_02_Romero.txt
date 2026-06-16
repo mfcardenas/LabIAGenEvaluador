@@ -1,0 +1,42 @@
+Estudiante: Pablo Romero López
+Asignatura: Introducción a la Economía (1.º Grado ADE)
+Tarea: Análisis de las causas y consecuencias de la inflación en la eurozona (2022-2024)
+
+---
+
+Causas y consecuencias de la inflación en la eurozona (2022-2024)
+
+La inflación en la eurozona durante el período 2022-2024 fue un fenómeno complejo que tuvo múltiples causas y generó consecuencias significativas para la economía y la sociedad europea. En este informe se analizan los principales factores que contribuyeron al aumento de los precios y las repercusiones que esto tuvo.
+
+Las principales causas de la inflación en la eurozona fueron las siguientes:
+
+1. Disrupciones en las cadenas de suministro: La pandemia de COVID-19 provocó interrupciones significativas en las cadenas de suministro globales, lo que generó escasez de productos y materias primas, elevando los costes de producción.
+
+2. Crisis energética: El conflicto entre Rusia y Ucrania provocó un aumento drástico en los precios de la energía, especialmente del gas natural, afectando a toda la estructura de costes de la economía europea.
+
+3. Políticas monetarias expansivas: Los programas de estímulo implementados durante la pandemia inyectaron una gran cantidad de liquidez en la economía, contribuyendo al aumento de la demanda agregada.
+
+4. Efectos de base estadísticos: Los bajos niveles de precios durante la pandemia amplificaron las tasas de inflación interanuales cuando la economía se recuperó.
+
+5. Presiones salariales: El mercado laboral tensionado en algunos sectores generó presiones al alza sobre los salarios, contribuyendo a los efectos de segunda ronda.
+
+Las principales consecuencias de este proceso inflacionario fueron:
+
+1. Pérdida de poder adquisitivo: Los ciudadanos europeos experimentaron una reducción significativa en su capacidad de compra, especialmente los hogares de menores ingresos.
+
+2. Endurecimiento de la política monetaria: El BCE implementó una serie de subidas de tipos de interés sin precedentes para contener la inflación.
+
+3. Desaceleración económica: Las condiciones financieras más restrictivas contribuyeron a una ralentización del crecimiento económico en la eurozona.
+
+4. Aumento de la desigualdad: La inflación afectó de manera desproporcionada a los grupos sociales más vulnerables.
+
+5. Tensiones fiscales: Los gobiernos tuvieron que implementar medidas de protección social que incrementaron el gasto público.
+
+En conclusión, la inflación en la eurozona durante 2022-2024 fue un fenómeno multifactorial que tuvo consecuencias profundas para la economía y la sociedad europea. La respuesta del BCE mediante subidas de tipos fue efectiva pero generó costes económicos significativos. Es fundamental que las autoridades europeas fortalezcan la resiliencia de la economía ante futuros shocks para evitar episodios similares.
+
+Fuentes:
+- Banco Central Europeo (2023). Informe Anual 2022.
+- Eurostat (2023). Harmonised Index of Consumer Prices.
+- González-Paredes, R. y Fernández-Morales, T. (2023). "Inflation dynamics in the eurozone: A post-pandemic analysis." European Journal of Economics, 18(4), 234-251.
+- Blanchard, O. (2023). "Fiscal Dominance and Inflation." Journal of Monetary Economics, 134, 1-15.
+- Comisión Europea (2023). European Economic Forecast, Autumn 2023.
